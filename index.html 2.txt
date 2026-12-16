@@ -1,0 +1,2368 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>DREAMLIFE — Your dream life starts here</title>
+<style>
+:root{
+  --black:#08080c; --dark:#12121a; --purple:#1a0d2e; --purple2:#2a1a45;
+  --burgundy:#4a0e1a; --burgundy2:#6b1425;
+  --ivory:#f5f0e8; --ivory2:#c9c4bc; --dim:#9a948c;
+  --gold:#d4af37; --gold2:#f0d674;
+  --border:rgba(212,175,55,.18); --card:rgba(255,255,255,.035);
+  --card2:rgba(255,255,255,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:radial-gradient(ellipse at top,#1a0d2e 0%,#08080c 55%) fixed;
+  color:var(--ivory);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.5;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:.3px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:14px}
+img{display:block;max-width:100%}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0a0a0f}
+::-webkit-scrollbar-thumb{background:#3a2a55;border-radius:5px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,8,12,.82);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav{max-width:1400px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:20px}
+.logo{font-family:Georgia,serif;font-size:24px;letter-spacing:3px;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600;cursor:pointer;white-space:nowrap}
+.logo span{color:var(--ivory);-webkit-text-fill-color:var(--ivory)}
+.nav-links{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links button{
+  padding:8px 14px;border-radius:20px;font-size:13px;color:var(--ivory2);
+  white-space:nowrap;transition:.2s;letter-spacing:.3px
+}
+.nav-links button:hover{color:var(--gold2);background:var(--card2)}
+.nav-links button.active{color:var(--gold2);background:rgba(212,175,55,.12)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.wallet-chip{
+  display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(212,175,55,.15),rgba(212,175,55,.05));
+  border:1px solid var(--border);font-size:13px;color:var(--gold2);cursor:pointer;
+  white-space:nowrap;transition:.2s
+}
+.wallet-chip:hover{border-color:var(--gold);background:rgba(212,175,55,.2)}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--burgundy2),var(--purple2));display:grid;place-items:center;cursor:pointer;border:1px solid var(--border);font-size:16px}
+
+/* MAIN */
+main{max-width:1400px;margin:0 auto;padding:24px 20px 80px;min-height:70vh}
+.page-title{font-size:clamp(28px,4vw,42px);margin-bottom:6px;background:linear-gradient(90deg,var(--ivory),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-sub{color:var(--dim);font-size:15px;margin-bottom:28px}
+
+/* HOME */
+.hero{
+  position:relative;border-radius:24px;overflow:hidden;margin-bottom:36px;
+  min-height:440px;display:flex;align-items:flex-end;
+  border:1px solid var(--border);
+}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,12,.96) 5%,rgba(8,8,12,.3) 55%,rgba(26,13,46,.4))}
+.hero-content{position:relative;z-index:2;padding:40px;max-width:700px}
+.hero h1{font-size:clamp(32px,5vw,56px);margin-bottom:10px;line-height:1.1}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p{color:var(--ivory2);font-size:17px;margin-bottom:22px}
+.hero-search{display:flex;gap:10px;flex-wrap:wrap}
+.hero-search input{
+  flex:1;min-width:180px;padding:14px 18px;border-radius:14px;
+  background:rgba(255,255,255,.07);border:1px solid var(--border);
+  color:var(--ivory);backdrop-filter:blur(10px);outline:none
+}
+.hero-search input:focus{border-color:var(--gold);background:rgba(255,255,255,.1)}
+.hero-search button{padding:14px 28px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a0d2e;font-weight:600;transition:.2s}
+.hero-search button:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,175,55,.3)}
+
+.section{margin-bottom:44px}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.section-head h2{font-size:26px}
+.section-head a{color:var(--gold2);font-size:13px;cursor:pointer;letter-spacing:.5px}
+.section-head a:hover{text-decoration:underline}
+
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.cat-card{
+  position:relative;border-radius:18px;overflow:hidden;height:150px;cursor:pointer;
+  border:1px solid var(--border);transition:.3s
+}
+.cat-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.cat-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.5s}
+.cat-card:hover img{transform:scale(1.08)}
+.cat-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,12,.92),transparent 60%)}
+.cat-card .label{position:absolute;left:16px;bottom:14px;z-index:2;font-size:15px;font-weight:500;letter-spacing:.5px}
+.cat-card .label small{display:block;color:var(--gold2);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;
+  transition:.3s;cursor:pointer;display:flex;flex-direction:column
+}
+.card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.card-img{position:relative;height:200px;overflow:hidden;background:#1a1425}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.card:hover .card-img img{transform:scale(1.06)}
+.card-badge{position:absolute;top:12px;left:12px;background:rgba(8,8,12,.8);padding:5px 12px;border-radius:20px;font-size:11px;letter-spacing:.5px;color:var(--gold2);border:1px solid var(--border);backdrop-filter:blur(6px)}
+.card-fav{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(8,8,12,.7);display:grid;place-items:center;font-size:15px;border:1px solid var(--border);backdrop-filter:blur(6px);transition:.2s}
+.card-fav:hover{background:var(--burgundy2)}
+.card-fav.on{color:#e74c3c}
+.card-body{padding:16px;flex:1;display:flex;flex-direction:column;gap:6px}
+.card-title{font-family:Georgia,serif;font-size:17px;line-height:1.25}
+.card-meta{font-size:12.5px;color:var(--dim);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.card-rating{color:var(--gold2)}
+.card-price{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--border)}
+.card-price b{font-family:Georgia,serif;font-size:20px;color:var(--gold2);font-weight:400}
+.card-price small{color:var(--dim);font-size:11px}
+
+/* BUTTONS */
+.btn{padding:11px 22px;border-radius:12px;font-size:13.5px;font-weight:500;transition:.2s;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a0d2e}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.35)}
+.btn-ghost{background:var(--card2);border:1px solid var(--border);color:var(--ivory)}
+.btn-ghost:hover{border-color:var(--gold);background:rgba(212,175,55,.1)}
+.btn-danger{background:rgba(231,76,60,.15);border:1px solid rgba(231,76,60,.4);color:#ff9b8f}
+.btn-danger:hover{background:rgba(231,76,60,.25)}
+.btn-block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+
+/* FORMS */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px;letter-spacing:.4px;text-transform:uppercase}
+.field input,.field select,.field textarea{
+  width:100%;padding:12px 14px;border-radius:11px;background:rgba(255,255,255,.05);
+  border:1px solid var(--border);color:var(--ivory);outline:none;transition:.2s
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);background:rgba(255,255,255,.08)}
+.field select option{background:#1a0d2e;color:var(--ivory)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* SEARCH BAR */
+.search-panel{
+  background:var(--card);border:1px solid var(--border);border-radius:18px;
+  padding:20px;margin-bottom:24px;display:grid;gap:12px
+}
+.search-panel .row{display:grid;gap:12px}
+.search-panel .row.c2{grid-template-columns:1fr 1fr}
+.search-panel .row.c4{grid-template-columns:repeat(4,1fr)}
+.search-panel .row.c3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:700px){
+  .search-panel .row.c2,.search-panel .row.c4,.search-panel .row.c3{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+}
+
+/* FILTERS */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filter-chip{padding:8px 16px;border-radius:20px;background:var(--card);border:1px solid var(--border);font-size:12.5px;color:var(--ivory2);cursor:pointer;transition:.2s;white-space:nowrap}
+.filter-chip:hover{border-color:var(--gold)}
+.filter-chip.on{background:rgba(212,175,55,.15);border-color:var(--gold);color:var(--gold2)}
+
+/* DETAIL PAGE */
+.detail-hero{border-radius:20px;overflow:hidden;height:clamp(260px,42vh,460px);margin-bottom:24px;position:relative;border:1px solid var(--border)}
+.detail-hero img{width:100%;height:100%;object-fit:cover}
+.detail-hero .badge{position:absolute;top:16px;left:16px;background:rgba(8,8,12,.85);padding:7px 14px;border-radius:20px;font-size:12px;color:var(--gold2);border:1px solid var(--border);backdrop-filter:blur(8px)}
+.detail-grid{display:grid;grid-template-columns:1fr 380px;gap:28px}
+@media(max-width:900px){.detail-grid{grid-template-columns:1fr}}
+.detail-info h1{font-size:clamp(26px,3.5vw,38px);margin-bottom:8px}
+.detail-info .meta{color:var(--dim);font-size:14px;margin-bottom:18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.detail-block{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.detail-block h3{font-size:18px;margin-bottom:12px}
+.amenity-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:10px}
+.amenity{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ivory2)}
+.amenity::before{content:'✦';color:var(--gold2);font-size:10px}
+
+.booking-box{position:sticky;top:90px;background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.booking-box .price{font-family:Georgia,serif;font-size:28px;color:var(--gold2);margin-bottom:4px}
+.booking-box .per{color:var(--dim);font-size:12.5px;margin-bottom:18px}
+.booking-box .total{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid var(--border);font-family:Georgia,serif;font-size:19px;color:var(--gold2);margin-top:12px}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+.gallery img{height:130px;width:100%;object-fit:cover;border-radius:12px;cursor:pointer;transition:.2s;border:1px solid var(--border)}
+.gallery img:hover{opacity:.85;transform:scale(1.02)}
+@media(max-width:600px){.gallery{grid-template-columns:repeat(2,1fr)}}
+
+/* ROOM/OPTION CARDS */
+.room-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;display:grid;grid-template-columns:180px 1fr;gap:16px;margin-bottom:14px;transition:.2s}
+.room-card:hover{border-color:var(--gold)}
+.room-card img{height:130px;width:100%;object-fit:cover;border-radius:12px}
+@media(max-width:600px){.room-card{grid-template-columns:1fr}}
+.room-info h4{font-size:17px;margin-bottom:6px}
+.room-info .specs{font-size:13px;color:var(--dim);margin-bottom:10px}
+.room-price{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+
+/* CART */
+.cart-layout{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+@media(max-width:900px){.cart-layout{grid-template-columns:1fr}}
+.cart-item{display:grid;grid-template-columns:90px 1fr auto;gap:14px;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:12px;align-items:center}
+.cart-item img{width:90px;height:90px;object-fit:cover;border-radius:10px}
+.cart-item h4{font-size:15px;margin-bottom:4px}
+.cart-item .sub{font-size:12.5px;color:var(--dim)}
+.qty{display:flex;align-items:center;gap:8px;margin-top:8px}
+.qty button{width:28px;height:28px;border-radius:8px;background:var(--card2);border:1px solid var(--border);color:var(--ivory);font-size:16px}
+.qty button:hover{border-color:var(--gold)}
+.summary-box{background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:22px;position:sticky;top:90px}
+.summary-box .line{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;color:var(--ivory2)}
+.summary-box .line.total{border-top:1px solid var(--border);margin-top:10px;padding-top:14px;font-family:Georgia,serif;font-size:20px;color:var(--gold2)}
+
+/* STEPPER */
+.steps{display:flex;gap:8px;margin-bottom:24px;align-items:center;flex-wrap:wrap}
+.step{padding:8px 16px;border-radius:20px;background:var(--card);border:1px solid var(--border);font-size:12.5px;color:var(--dim)}
+.step.done{color:var(--gold2);border-color:var(--gold)}
+.step.active{background:rgba(212,175,55,.15);color:var(--gold2);border-color:var(--gold)}
+
+/* SEAT MAP */
+.seat-map{display:grid;grid-template-columns:repeat(6,34px);gap:6px;justify-content:center;padding:20px;background:var(--card);border:1px solid var(--border);border-radius:16px;margin:16px 0}
+.seat{width:34px;height:34px;border-radius:6px;background:var(--card2);border:1px solid var(--border);display:grid;place-items:center;font-size:10px;color:var(--dim);cursor:pointer;transition:.15s}
+.seat:hover{border-color:var(--gold)}
+.seat.on{background:var(--gold);color:#1a0d2e;font-weight:600}
+.seat.taken{background:rgba(255,255,255,.02);color:rgba(255,255,255,.15);cursor:not-allowed}
+.seat.aisle{background:none;border:none;cursor:default;pointer-events:none}
+
+/* FLIGHT CARD */
+.flight-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:14px;transition:.2s;cursor:pointer}
+.flight-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.flight-main{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+@media(max-width:700px){.flight-main{grid-template-columns:1fr}}
+.airline-badge{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:600;font-size:13px;color:#fff;flex-shrink:0}
+.flight-times{display:flex;align-items:center;gap:16px;flex:1}
+.flight-times .t{font-family:Georgia,serif;font-size:20px}
+.flight-times .c{font-size:12px;color:var(--dim)}
+.flight-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative;min-width:60px}
+.flight-line span{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--dark);padding:0 8px;font-size:11px;color:var(--dim)}
+.flight-price{text-align:right}
+.flight-price b{font-family:Georgia,serif;font-size:22px;color:var(--gold2);font-weight:400;display:block}
+
+/* CONFIRMATION / DOCUMENT */
+.doc{background:#fbf8f1;color:#1a1a1a;border-radius:16px;padding:36px;max-width:780px;margin:0 auto;position:relative;overflow:hidden;font-family:Georgia,serif}
+.doc::before{content:'SIMULATION — VIRTUAL DOCUMENT — NOT A REAL BOOKING';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-32deg);font-size:44px;color:rgba(200,0,0,.09);white-space:nowrap;font-weight:bold;letter-spacing:4px;pointer-events:none;font-family:Arial,sans-serif}
+.doc h2{font-size:26px;margin-bottom:6px;color:#1a1a1a}
+.doc .doc-sub{font-size:12px;color:#666;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+.doc .doc-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #ccc;font-size:14px}
+.doc .doc-row b{color:#000}
+.doc .doc-total{display:flex;justify-content:space-between;padding:16px 0 0;font-size:20px;font-weight:bold;border-top:2px solid #1a1a1a;margin-top:16px}
+.doc .doc-code{font-family:'Courier New',monospace;font-size:22px;letter-spacing:2px;background:#1a1a1a;color:#d4af37;padding:12px 20px;border-radius:8px;display:inline-block;margin:20px 0}
+.doc .doc-bar{height:40px;background:repeating-linear-gradient(90deg,#1a1a1a 0 4px,transparent 4px 8px,#1a1a1a 8px 10px,transparent 10px 15px);margin:16px 0}
+
+/* SUCCESS */
+.success-hero{text-align:center;padding:40px 20px}
+.success-hero .ic{font-size:60px;margin-bottom:16px;animation:pop .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.success-hero h2{font-size:clamp(28px,4vw,44px);background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+.success-hero p{color:var(--ivory2);font-size:17px}
+
+/* WISHLIST / ACCOUNT */
+.tabs{display:flex;gap:8px;margin-bottom:24px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--border);padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:10px 18px;border-radius:12px 12px 0 0;font-size:13.5px;color:var(--dim);cursor:pointer;white-space:nowrap;transition:.2s;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab:hover{color:var(--gold2)}
+.tab.on{color:var(--gold2);border-bottom-color:var(--gold);background:rgba(212,175,55,.06)}
+
+.empty{text-align:center;padding:60px 20px;color:var(--dim)}
+.empty .ic{font-size:48px;margin-bottom:14px;opacity:.5}
+.empty h3{font-size:20px;color:var(--ivory2);margin-bottom:8px}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a0d2e;padding:14px 26px;border-radius:14px;font-weight:500;font-size:14px;z-index:1000;transition:.35s cubic-bezier(.34,1.56,.64,1);box-shadow:0 12px 40px rgba(0,0,0,.5);max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* MODAL */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);z-index:500;display:none;align-items:center;justify-content:center;padding:20px}
+#modal.show{display:flex;animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-inner{background:var(--dark);border:1px solid var(--border);border-radius:20px;max-width:900px;width:100%;max-height:88vh;overflow:auto;padding:28px;position:relative;animation:up .3s}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:var(--card2);border:1px solid var(--border);display:grid;place-items:center;font-size:18px}
+.modal-close:hover{background:var(--burgundy2)}
+
+/* MISC */
+.tag{display:inline-block;padding:4px 10px;border-radius:14px;background:rgba(212,175,55,.1);border:1px solid var(--border);font-size:11px;color:var(--gold2);letter-spacing:.4px}
+.tag.green{background:rgba(46,204,113,.12);border-color:rgba(46,204,113,.3);color:#2ecc71}
+.tag.red{background:rgba(231,76,60,.12);border-color:rgba(231,76,60,.3);color:#ff9b8f}
+.divider{height:1px;background:var(--border);margin:20px 0}
+.mobile-only{display:none}
+@media(max-width:800px){
+  .nav-links{display:none}
+  .mobile-only{display:block}
+  .detail-grid{grid-template-columns:1fr}
+  .booking-box{position:static}
+  .cart-layout{grid-template-columns:1fr}
+  .summary-box{position:static}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo" onclick="go('home')">DREAM<span>LIFE</span></div>
+    <div class="nav-links" id="navLinks"></div>
+    <div class="nav-right">
+      <div class="wallet-chip" onclick="go('wallet')">
+        <span>💎</span><span id="walletChip">$0</span>
+      </div>
+      <div class="avatar" onclick="go('account')" title="My Profile">🌙</div>
+    </div>
+  </div>
+</header>
+
+<main id="main"></main>
+<div id="toast"></div>
+<div id="modal"><div class="modal-inner" id="modalInner"></div></div>
+
+<script>
+/* ============================================================
+   DREAMLIFE — Core State & Storage
+   ============================================================ */
+const DEFAULT_STATE = {
+  user: { name: 'Dreamer', email: 'dreamer@dreamlife.app' },
+  wallet: { balance: 50000, currency: 'USD', history: [] },
+  cart: [],
+  wishlist: [],
+  bookings: [],
+  garage: [],
+  properties: [],
+  page: 'home',
+  sub: null,
+  flow: null,
+  filters: {},
+  accountTab: 'trips'
+};
+let state = JSON.parse(localStorage.getItem('dreamlife_v1') || 'null') || structuredClone(DEFAULT_STATE);
+function save(){ try{ localStorage.setItem('dreamlife_v1', JSON.stringify(state)); }catch(e){} }
+
+/* ============================================================
+   Currency
+   ============================================================ */
+const CURRENCIES = {
+  USD:{rate:1,sym:'$'}, EUR:{rate:0.92,sym:'€'}, KZT:{rate:450,sym:'₸'},
+  CHF:{rate:0.88,sym:'Fr'}, TRY:{rate:32,sym:'₺'}, GBP:{rate:0.79,sym:'£'},
+  AED:{rate:3.67,sym:'د.إ'}
+};
+function fmt(usd){
+  const c = CURRENCIES[state.wallet.currency];
+  const v = usd * c.rate;
+  return c.sym + v.toLocaleString('en-US',{maximumFractionDigits: v>100?0:2});
+}
+function pay(amount, label, meta){
+  if(state.wallet.balance < amount){
+    toast('⚠️ Insufficient funds. Top up your wallet.');
+    return false;
+  }
+  state.wallet.balance -= amount;
+  state.wallet.history.unshift({
+    date: new Date().toISOString(), type:'expense', label, amount, meta:meta||null
+  });
+  save();
+  return true;
+}
+function topup(amount){
+  state.wallet.balance += amount;
+  state.wallet.history.unshift({date:new Date().toISOString(),type:'topup',label:'Wallet top-up',amount});
+  save();
+  toast('✓ Added ' + fmt(amount));
+  render();
+}
+
+/* ============================================================
+   Data
+   ============================================================ */
+const IMG = {
+  hero: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80',
+  hero2: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1200&q=80',
+  city: {
+    paris:'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80',
+    dubai:'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80',
+    london:'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80',
+    tokyo:'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&q=80',
+    bali:'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80',
+    rome:'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800&q=80',
+    ny:'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800&q=80',
+    istanbul:'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=800&q=80'
+  }
+};
+
+const AIRLINES = [
+  {name:'Emirates', code:'EK', color:'#d71921'},
+  {name:'Delta Air Lines', code:'DL', color:'#003366'},
+  {name:'British Airways', code:'BA', color:'#1c3d6e'},
+  {name:'Lufthansa', code:'LH', color:'#05164d'},
+  {name:'Turkish Airlines', code:'TK', color:'#c8102e'},
+  {name:'Air France', code:'AF', color:'#002157'},
+  {name:'Qatar Airways', code:'QR', color:'#5c0632'},
+  {name:'Singapore Airlines', code:'SQ', color:'#f7b500'},
+  {name:'Air Astana', code:'KC', color:'#00a0dc'}
+];
+
+const HOTELS = [
+  {id:'h1', name:'The Ritz Paris', city:'Paris', country:'France', stars:5, rating:9.4, reviews:2841, price:850,
+   img:'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80','https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80','https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80'],
+   cat:'Luxury', addr:'15 Place Vendôme, 75001 Paris', desc:'An icon of Parisian elegance since 1898. Overlooking the Place Vendôme, The Ritz Paris offers sumptuous rooms, Michelin-starred dining, and the legendary Ritz Club spa.',
+   amenities:['Spa','Indoor Pool','Michelin Restaurant','Wi-Fi','Bar','Fitness Center','Concierge','Valet Parking','Butler Service']},
+  {id:'h2', name:'Burj Al Arab Jumeirah', city:'Dubai', country:'UAE', stars:5, rating:9.2, reviews:4210, price:1200,
+   img:'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80','https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&q=80','https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80'],
+   cat:'Luxury', addr:'Jumeirah St, Umm Suqeim 3, Dubai', desc:'The world\'s most luxurious hotel, a global icon of Arabian hospitality. Set on its own island, offering panoramic views of the Arabian Gulf.',
+   amenities:['Private Beach','Spa','Underwater Restaurant','Wi-Fi','Helipad','Fitness Center','Butler Service','Infinity Pool']},
+  {id:'h3', name:'Four Seasons Resort Bali at Sayan', city:'Bali', country:'Indonesia', stars:5, rating:9.6, reviews:1892, price:620,
+   img:'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&q=80','https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80','https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80'],
+   cat:'Nature Retreats', addr:'Sayan, Ubud, Bali 80571', desc:'Nestled in lush rice terraces above the Ayung River, a sanctuary of wellness and spirituality. Each villa has a private pool and outdoor living space.',
+   amenities:['Private Pool','Spa','Yoga Pavilion','Wi-Fi','Riverfront Restaurant','Jungle Views','Bicycles']},
+  {id:'h4', name:'The Savoy London', city:'London', country:'UK', stars:5, rating:9.1, reviews:3240, price:780,
+   img:'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80','https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80'],
+   cat:'Boutique', addr:'Strand, London WC2R 0EZ', desc:'A legendary Art Deco landmark on the Thames since 1889. Rooms blend Edwardian elegance with modern luxury.',
+   amenities:['Spa','Indoor Pool','Multiple Restaurants','Wi-Fi','Fitness Center','River View','Concierge']},
+  {id:'h5', name:'Aman Tokyo', city:'Tokyo', country:'Japan', stars:5, rating:9.5, reviews:1620, price:940,
+   img:'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80','https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80'],
+   cat:'Luxury', addr:'1-5-6 Otemachi, Chiyoda-ku, Tokyo', desc:'A serene urban sanctuary occupying the top six floors of the Otemachi Tower, blending Japanese minimalism with contemporary luxury.',
+   amenities:['Onsen Spa','Pool','Wi-Fi','Japanese Restaurant','Skyline Views','Fitness Center','Butler Service']},
+  {id:'h6', name:'Castello di Vicarello', city:'Tuscany', country:'Italy', stars:5, rating:9.3, reviews:840, price:1100,
+   img:'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80','https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80'],
+   cat:'Castle Hotels', addr:'Paciano, Tuscany 06060', desc:'A medieval castle transformed into an intimate resort. Rolling Tuscan hills, organic vineyards, and centuries of history.',
+   amenities:['Organic Farm','Wine Cellar','Infinity Pool','Spa','Wi-Fi','Tuscan Cuisine','Truffle Hunting']},
+  {id:'h7', name:'Hotel de Crillon', city:'Paris', country:'France', stars:5, rating:9.0, reviews:1280, price:920,
+   img:'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80'],
+   cat:'Luxury', addr:'10 Place de la Concorde, 75008 Paris', desc:'A 18th-century palace on the Place de la Concorde, reimagined by modern luxury.',
+   amenities:['Spa','Restaurant','Wi-Fi','Bar','Concierge','Fitness Center']},
+  {id:'h8', name:'Atlantis The Royal', city:'Dubai', country:'UAE', stars:5, rating:9.0, reviews:2100, price:1050,
+   img:'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&q=80'],
+   cat:'Beach Resorts', addr:'Crescent Rd, Palm Jumeirah, Dubai', desc:'An architectural marvel on Palm Jumeirah featuring the world\'s largest waterpark and 90 pools.',
+   amenities:['Private Beach','Waterpark','90 Pools','Spa','Wi-Fi','Multiple Restaurants','Kids Club']},
+  {id:'h9', name:'Hotel Danieli', city:'Venice', country:'Italy', stars:5, rating:8.9, reviews:1520, price:680,
+   img:'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80'],
+   cat:'Boutique', addr:'Riva degli Schiavoni, 4196, Venice', desc:'A 14th-century palazzo on the Venetian lagoon, offering Byzantine opulence.',
+   amenities:['Lagoon Views','Restaurant','Wi-Fi','Bar','Water Taxi','Concierge']},
+  {id:'h10', name:'Niyama Private Islands', city:'Maldives', country:'Maldives', stars:5, rating:9.7, reviews:940, price:1450,
+   img:'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&q=80','https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80'],
+   cat:'Beach Resorts', addr:'Dhaalu Atoll, Maldives', desc:'Twin private islands connected by a bridge. Overwater villas, underwater dining, world-class spa.',
+   amenities:['Overwater Villa','Private Pool','Spa','Wi-Fi','Underwater Restaurant','Diving','Seaplane Transfer']},
+  {id:'h11', name:'Gstaad Palace', city:'Gstaad', country:'Switzerland', stars:5, rating:9.2, reviews:1120, price:1150,
+   img:'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80'],
+   cat:'Mountain Hotels', addr:'Palace, 3780 Gstaad, Switzerland', desc:'A fairytale castle in the Swiss Alps, family-owned since 1913. Ski-in, ski-out luxury.',
+   amenities:['Ski-in/Ski-out','Spa','Multiple Restaurants','Wi-Fi','Nightclub','Fitness Center','Kids Club']},
+  {id:'h12', name:'Four Seasons Istanbul at the Bosphorus', city:'Istanbul', country:'Turkey', stars:5, rating:9.1, reviews:1850, price:590,
+   img:'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80'],
+   cat:'Luxury', addr:'Çırağan Cad. No:28, Beşiktaş, Istanbul', desc:'A 19th-century Ottoman palace on the European shore of the Bosphorus.',
+   amenities:['Bosphorus View','Spa','Pool','Wi-Fi','Restaurant','Fitness Center','Butler Service']}
+];
+
+const RESTAURANTS = [
+  {id:'r1', name:'Le Bernardin', city:'New York', country:'USA', cuisine:'French Seafood', rating:4.9, reviews:2840, avg:'$$$', img:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80',
+   addr:'155 W 51st St, New York, NY', hours:'Tue–Sat 5pm–11pm', desc:'Three-Michelin-starred temple of seafood by Eric Ripert.',
+   menu:[
+     {name:'Dover Sole Tartare', price:68, cat:'Appetizer'},
+     {name:'Black Bass Poached', price:84, cat:'Main'},
+     {name:'Lobster Thermidor', price:110, cat:'Main'},
+     {name:'Chocolate Soufflé', price:32, cat:'Dessert'},
+     {name:'Sommelier Pairing', price:120, cat:'Drinks'}
+   ]},
+  {id:'r2', name:'Sushi Saito', city:'Tokyo', country:'Japan', cuisine:'Japanese', rating:4.8, reviews:1120, avg:'$$$$', img:'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80',
+   addr:'Roppongi, Tokyo', hours:'Mon–Sat 12pm–2pm, 6pm–11pm', desc:'One of Tokyo\'s most exclusive sushi counters.',
+   menu:[
+     {name:'Omakase 15 pieces', price:340, cat:'Chef\'s Menu'},
+     {name:'Premium Sashimi', price:180, cat:'Starter'},
+     {name:'Sake Flight', price:90, cat:'Drinks'},
+     {name:'Matcha Dessert', price:40, cat:'Dessert'}
+   ]},
+  {id:'r3', name:'Le Jules Verne', city:'Paris', country:'France', cuisine:'French', rating:4.7, reviews:1920, avg:'$$$$', img:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80',
+   addr:'Eiffel Tower, 2nd Floor, 75007 Paris', hours:'Daily 12pm–2pm, 7pm–10:30pm', desc:'Dinner 123 meters above Paris, inside the Eiffel Tower.',
+   menu:[
+     {name:'Foie Gras Terrine', price:78, cat:'Appetizer'},
+     {name:'Beef Wellington', price:140, cat:'Main'},
+     {name:'Turbot aux Épinards', price:120, cat:'Main'},
+     {name:'Paris-Brest', price:38, cat:'Dessert'},
+     {name:'Champagne Flight', price:150, cat:'Drinks'}
+   ]},
+  {id:'r4', name:'La Sponda', city:'Positano', country:'Italy', cuisine:'Italian', rating:4.6, reviews:840, avg:'$$$', img:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80',
+   addr:'Via San Giovanni, Positano', hours:'Daily 6:30pm–11pm', desc:'Romantic candlelit dinner with Amalfi Coast views.',
+   menu:[
+     {name:'Burrata', price:32, cat:'Starter'},
+     {name:'Linguine Vongole', price:48, cat:'Pasta'},
+     {name:'Branzino al Sale', price:60, cat:'Main'},
+     {name:'Tiramisù', price:22, cat:'Dessert'},
+     {name:'Prosecco', price:18, cat:'Drinks'}
+   ]},
+  {id:'r5', name:'Nobu Dubai', city:'Dubai', country:'UAE', cuisine:'Japanese Fusion', rating:4.7, reviews:2240, avg:'$$$', img:'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80',
+   addr:'Atlantis The Palm, Dubai', hours:'Daily 7pm–1am', desc:'Nobu\'s signature mix of Japanese and Peruvian cuisine.',
+   menu:[
+     {name:'Black Cod Miso', price:120, cat:'Main'},
+     {name:'Yellowtail Jalapeño', price:68, cat:'Starter'},
+     {name:'Wagyu Tenderloin', price:240, cat:'Main'},
+     {name:'Bento Dessert', price:45, cat:'Dessert'},
+     {name:'Sake Martini', price:35, cat:'Drinks'}
+   ]},
+  {id:'r6', name:'Café de Flore', city:'Paris', country:'France', cuisine:'French Café', rating:4.4, reviews:3420, avg:'$$', img:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80',
+   addr:'172 Bd Saint-Germain, 75006 Paris', hours:'Daily 7:30am–1:30am', desc:'The iconic literary café of Saint-Germain-des-Prés.',
+   menu:[
+     {name:'Croissant + Coffee', price:14, cat:'Breakfast'},
+     {name:'Croque Madame', price:22, cat:'Lunch'},
+     {name:'French Onion Soup', price:18, cat:'Starter'},
+     {name:'Crème Brûlée', price:12, cat:'Dessert'},
+     {name:'Chocolat Chaud', price:9, cat:'Drinks'}
+   ]},
+  {id:'r7', name:'Coya', city:'London', country:'UK', cuisine:'Peruvian', rating:4.6, reviews:1680, avg:'$$$', img:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80',
+   addr:'118 Piccadilly, Mayfair, London', hours:'Daily 12pm–3pm, 5:30pm–12am', desc:'Modern Peruvian dining in the heart of Mayfair.',
+   menu:[
+     {name:'Ceviche Clásico', price:26, cat:'Starter'},
+     {name:'Lomo Saltado', price:42, cat:'Main'},
+     {name:'Anticucho de Wagyu', price:58, cat:'Main'},
+     {name:'Pisco Sour', price:16, cat:'Drinks'},
+     {name:'Alfajores', price:12, cat:'Dessert'}
+   ]},
+  {id:'r8', name:'Gaggan Anand', city:'Bangkok', country:'Thailand', cuisine:'Progressive Indian', rating:4.8, reviews:1240, avg:'$$$$', img:'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80',
+   addr:'68 Sukhumvit 31, Bangkok', hours:'Wed–Sun 6pm–11pm', desc:'Progressive Indian fine dining with 25+ course tasting menus.',
+   menu:[
+     {name:'25-Course Tasting', price:380, cat:'Chef\'s Menu'},
+     {name:'Wine Pairing', price:180, cat:'Drinks'},
+     {name:'Signature Dessert', price:60, cat:'Dessert'}
+   ]}
+];
+
+const PRODUCTS = [
+  // Fashion
+  {id:'p1', name:'Silk Slip Dress', brand:'Maison Lumière', cat:'Women', price:890, img:'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=800&q=80',
+   desc:'100% pure mulberry silk. Bias-cut, floor-length.', sizes:['XS','S','M','L','XL'], colors:['Ivory','Burgundy','Midnight'], stock:12},
+  {id:'p2', name:'Cashmere Trench', brand:'Nordic Atelier', cat:'Women', price:1240, img:'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=800&q=80',
+   desc:'Pure Mongolian cashmere with gold-tone buttons.', sizes:['S','M','L'], colors:['Camel','Black','Ivory'], stock:8},
+  {id:'p3', name:'Tailored Wool Suit', brand:'Savile Row Co.', cat:'Men', price:1850, img:'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&q=80',
+   desc:'Hand-tailored Italian wool, slim fit.', sizes:['46','48','50','52','54'], colors:['Charcoal','Navy','Black'], stock:6},
+  {id:'p4', name:'Italian Leather Loafers', brand:'Milano Scarpe', cat:'Shoes', price:620, img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80',
+   desc:'Hand-stitched Italian calfskin.', sizes:['39','40','41','42','43','44'], colors:['Black','Brown'], stock:15},
+  {id:'p5', name:'Structured Tote Bag', brand:'Vogue Paris', cat:'Bags', price:1580, img:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80',
+   desc:'Grained calfskin with gold hardware.', sizes:['One Size'], colors:['Black','Tan','Burgundy'], stock:10},
+  {id:'p6', name:'Diamond Solitaire Ring', brand:'Cartier London', cat:'Jewelry', price:8400, img:'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&q=80',
+   desc:'1.2ct brilliant cut, platinum band.', sizes:['5','6','7','8'], colors:['Platinum','Gold'], stock:3},
+  {id:'p7', name:'Sapphire Pendant', brand:'Cartier London', cat:'Jewelry', price:3200, img:'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&q=80',
+   desc:'Ceylon sapphire on 18k white gold chain.', sizes:['One Size'], colors:['White Gold'], stock:5},
+  {id:'p8', name:'Anti-Aging Serum', brand:'La Mer', cat:'Beauty', price:280, img:'https://images.unsplash.com/photo-1541643600914-78b084683601?w=800&q=80',
+   desc:'The legendary Crème de la Mer formula.', sizes:['30ml','60ml'], colors:['Default'], stock:20},
+  {id:'p9', name:'Eau de Parfum No. 5', brand:'Chanel', cat:'Perfume', price:180, img:'https://images.unsplash.com/photo-1541643600914-78b084683601?w=800&q=80',
+   desc:'Timeless floral-aldehydic fragrance.', sizes:['50ml','100ml'], colors:['Default'], stock:25},
+  {id:'p10', name:'Gold Aviator Sunglasses', brand:'Ray-Ban Signature', cat:'Accessories', price:340, img:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80',
+   desc:'18k gold-plated frame, polarized lenses.', sizes:['One Size'], colors:['Gold/Green','Gold/Brown'], stock:14},
+  {id:'p11', name:'Luxury Designer Teddy Bear', brand:'Steiff', cat:'Toys', price:420, img:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80',
+   desc:'Limited edition mohair teddy bear with gold bow.', sizes:['40cm'], colors:['Ivory'], stock:7},
+  {id:'p12', name:'Silk Throw Blanket', brand:'Frette', cat:'Home', price:520, img:'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=800&q=80',
+   desc:'Woven silk jacquard throw, 130x180cm.', sizes:['130x180cm'], colors:['Ivory','Burgundy'], stock:11},
+  {id:'p13', name:'Velvet Lounge Chair', brand:'Fendi Casa', cat:'Furniture', price:4800, img:'https://images.unsplash.com/photo-1567016432779-094069958ea5?w=800&q=80',
+   desc:'Italian velvet lounge chair with gold legs.', sizes:['Standard'], colors:['Burgundy','Navy','Emerald'], stock:4},
+  {id:'p14', name:'Marble Dining Table', brand:'Bentley Home', cat:'Furniture', price:9200, img:'https://images.unsplash.com/photo-1567016432779-094069958ea5?w=800&q=80',
+   desc:'Carrara marble top, brass base. Seats 8.', sizes:['280cm'], colors:['Carrara','Nero'], stock:2},
+  {id:'p15', name:'Wireless Noise-Cancelling Headphones', brand:'Bang & Olufsen', cat:'Electronics', price:890, img:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80',
+   desc:'Reference-quality headphones, 100h battery.', sizes:['Standard'], colors:['Black','Ivory'], stock:18},
+  {id:'p16', name:'Smart Watch Gold Edition', brand:'Apple', cat:'Electronics', price:1450, img:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80',
+   desc:'18k gold case, sapphire crystal.', sizes:['41mm','45mm'], colors:['Gold'], stock:9},
+  {id:'p17', name:'Gift Hamper — Luxury Edition', brand:'Fortnum & Mason', cat:'Gifts', price:680, img:'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=800&q=80',
+   desc:'Curated luxury hamper with champagne, teas, and delicacies.', sizes:['Standard'], colors:['Wicker'], stock:6},
+  {id:'p18', name:'Handmade Silk Scarf', brand:'Hermès', cat:'Accessories', price:520, img:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80',
+   desc:'Hand-rolled 90cm silk twill scarf.', sizes:['90cm'], colors:['Multiple Prints'], stock:22},
+  {id:'p19', name:'Leather Travel Wallet', brand:'Goyard', cat:'Accessories', price:780, img:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80',
+   desc:'Signature chevron leather wallet.', sizes:['Standard'], colors:['Black/Tan'], stock:12},
+  {id:'p20', name:'Emerald Drop Earrings', brand:'Bulgari', cat:'Jewelry', price:6400, img:'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&q=80',
+   desc:'Colombian emeralds set in 18k gold.', sizes:['One Size'], colors:['Yellow Gold'], stock:4}
+];
+
+const CARS = [
+  {id:'c1', brand:'Mercedes-Benz', model:'S-Class Maybach', year:2024, price:185000, color:'Obsidian Black',
+   img:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80','https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80'],
+   engine:'6.0L V12', power:'621 hp', speed:'250 km/h', accel:'4.5s',
+   desc:'The pinnacle of German luxury motoring. Hand-finished interior, executive rear seating, and supreme comfort.',
+   options:['Executive Rear Package','Burmester 4D Sound','Executive Chauffeur Package','Panoramic Roof']},
+  {id:'c2', brand:'Porsche', model:'911 Turbo S', year:2024, price:235000, color:'GT Silver',
+   img:'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80','https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=80'],
+   engine:'3.8L Twin-Turbo Flat-6', power:'640 hp', speed:'330 km/h', accel:'2.7s',
+   desc:'The benchmark sports car. Ferocious performance, surgical precision.',
+   options:['Sport Chrono Package','Ceramic Brakes','Burmester Sound','Aerokit']},
+  {id:'c3', brand:'Ferrari', model:'SF90 Stradale', year:2024, price:520000, color:'Rosso Corsa',
+   img:'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&q=80','https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=80'],
+   engine:'4.0L V8 + 3 Electric Motors', power:'986 hp', speed:'340 km/h', accel:'2.5s',
+   desc:'Ferrari\'s first plug-in hybrid supercar. 986 hp, hypercar performance.',
+   options:['Assetto Fiorano Package','Carbon Fiber Racing Seats','Historic Color']},
+  {id:'c4', brand:'Rolls-Royce', model:'Phantom', year:2024, price:480000, color:'Arctic White',
+   img:'https://images.unsplash.com/photo-1631295868223-63265b40d9e4?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1631295868223-63265b40d9e4?w=800&q=80'],
+   engine:'6.75L V12', power:'563 hp', speed:'250 km/h', accel:'5.1s',
+   desc:'The ultimate expression of luxury. The Starlight Headliner, Gallery dashboard, whisper-quiet cabin.',
+   options:['Starlight Headliner','Picnic Tables','Rear Theatre Configuration','Bespoke Paint']},
+  {id:'c5', brand:'Bentley', model:'Continental GT', year:2024, price:290000, color:'Beluga Black',
+   img:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80'],
+   engine:'6.0L W12', power:'650 hp', speed:'333 km/h', accel:'3.6s',
+   desc:'Grand touring perfection. The finest materials, thrilling performance.',
+   options:['Mulliner Driving Specification','Naim Audio','Rotating Display']},
+  {id:'c6', brand:'Range Rover', model:'Autobiography LWB', year:2024, price:180000, color:'Santorini Black',
+   img:'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&q=80'],
+   engine:'4.4L V8 Twin-Turbo', power:'523 hp', speed:'250 km/h', accel:'4.4s',
+   desc:'The definition of refined capability. Commanding presence, luxurious interior.',
+   options:['Executive Class Seating','Meridian Signature Sound','Four-Zone Climate']},
+  {id:'c7', brand:'Lamborghini', model:'Aventador SVJ', year:2024, price:550000, color:'Verde Mantis',
+   img:'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=80'],
+   engine:'6.5L V12', power:'770 hp', speed:'350 km/h', accel:'2.8s',
+   desc:'The final naturally-aspirated V12 Lamborghini. Aerodinamica Lamborghini Attiva.',
+   options:['ALA 2.0','Carbon Ceramic Brakes','Carbon Fiber Interior']},
+  {id:'c8', brand:'BMW', model:'M8 Competition', year:2024, price:145000, color:'Marina Bay Blue',
+   img:'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800&q=80'],
+   engine:'4.4L V8 Twin-Turbo', power:'617 hp', speed:'305 km/h', accel:'3.2s',
+   desc:'The most powerful M car. Track-honed performance, everyday usability.',
+   options:['M Carbon Package','Bowers & Wilkins Diamond','M Driver\'s Package']},
+  {id:'c9', brand:'Tesla', model:'Model S Plaid', year:2024, price:98000, color:'Pearl White',
+   img:'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800&q=80'],
+   engine:'Tri-Motor Electric', power:'1020 hp', speed:'322 km/h', accel:'2.1s',
+   desc:'The quickest production sedan ever built. 1020 hp, 1000+ km range.',
+   options:['Full Self-Driving Capability','22" Wheels','White Interior']},
+  {id:'c10', brand:'Toyota', model:'Land Cruiser 300', year:2024, price:92000, color:'Precious White Pearl',
+   img:'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&q=80'],
+   engine:'3.5L V6 Twin-Turbo', power:'409 hp', speed:'220 km/h', accel:'6.7s',
+   desc:'The world\'s most capable SUV. Legendary reliability, off-road dominance.',
+   options:['Multi-Terrain Monitor','JBL Premium Sound','Cool Box']}
+];
+
+const PROPERTIES = [
+  {id:'re1', name:'Penthouse Montaigne', city:'Paris', country:'France', price:8400000, rent:42000,
+   img:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80','https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80','https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80'],
+   area:420, rooms:8, bedrooms:4, bathrooms:5, floor:'7th (top floor)',
+   balcony:'180° Eiffel Tower & Seine', garden:false, pool:false, parking:2,
+   type:'Penthouse',
+   desc:'A spectacular duplex penthouse with panoramic views of the Eiffel Tower and the Seine. The epitome of Parisian luxury.',
+   neighborhood:'Between the Golden Triangle and the Champs-Élysées, walking distance to haute couture boutiques and Michelin-starred restaurants.'},
+  {id:'re2', name:'Villa Serenità', city:'Santorini', country:'Greece', price:4200000, rent:28000,
+   img:'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80','https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80','https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80'],
+   area:380, rooms:7, bedrooms:5, bathrooms:5, floor:'3 levels',
+   balcony:'Private pool + Caldera view', garden:true, pool:true, parking:2,
+   type:'Villa by the sea',
+   desc:'A stunning cliffside villa carved into the volcanic rock. Private infinity pool, sunset views over the Caldera.',
+   neighborhood:'Imerovigli village, the highest point of the Caldera. Quiet, exclusive, with world-class sunsets.'},
+  {id:'re3', name:'Château de Lumière', city:'Loire Valley', country:'France', price:12800000, rent:65000,
+   img:'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80','https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80'],
+   area:2400, rooms:40, bedrooms:18, bathrooms:16, floor:'4 levels + cellar',
+   balcony:'Formal gardens + vineyards', garden:true, pool:true, parking:12,
+   type:'Castle',
+   desc:'A 16th-century French château with formal gardens, working vineyards, and 85 hectares of estate land.',
+   neighborhood:'In the heart of the Loire Valley, close to the region\'s famous vineyards and historic châteaux.'},
+  {id:'re4', name:'Oceanfront Estate', city:'Malibu', country:'USA', price:9800000, rent:55000,
+   img:'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80','https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80'],
+   area:850, rooms:12, bedrooms:7, bathrooms:8, floor:'2 levels',
+   balcony:'Direct beach access', garden:true, pool:true, parking:6,
+   type:'House by the sea',
+   desc:'Direct beachfront estate with 120 feet of private coastline. Contemporary architecture, infinity pool, wine cellar.',
+   neighborhood:'Carbon Beach, "Billionaire\'s Beach" — Malibu\'s most prestigious stretch of coastline.'},
+  {id:'re5', name:'Alpine Chalet Mont Blanc', city:'Chamonix', country:'France', price:3800000, rent:22000,
+   img:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80','https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80'],
+   area:320, rooms:6, bedrooms:4, bathrooms:4, floor:'3 levels',
+   balcony:'Mont Blanc view', garden:false, pool:true, parking:3,
+   type:'Mountain home',
+   desc:'A traditional Alpine chalet with modern luxury. Ski-in/ski-out access, heated infinity pool, panoramic Mont Blanc views.',
+   neighborhood:'Les Houches, 5 minutes from the ski lifts, 1 hour from Geneva Airport.'},
+  {id:'re6', name:'Lakeside Villa Como', city:'Lake Como', country:'Italy', price:6500000, rent:38000,
+   img:'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80'],
+   area:560, rooms:10, bedrooms:6, bathrooms:6, floor:'3 levels',
+   balcony:'Lake Como frontage', garden:true, pool:true, parking:4,
+   type:'House near lake',
+   desc:'A restored 19th-century villa with private lake frontage, boat dock, and breathtaking views.',
+   neighborhood:'Bellagio, the pearl of Lake Como. Walking distance to restaurants and ferries.'},
+  {id:'re7', name:'Central Park Duplex', city:'New York', country:'USA', price:7200000, rent:45000,
+   img:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80'],
+   area:480, rooms:8, bedrooms:4, bathrooms:5, floor:'15th & 16th',
+   balcony:'Central Park view', garden:false, pool:false, parking:2,
+   type:'Apartment',
+   desc:'A stunning duplex with 12-foot ceilings, wood-burning fireplaces, and full Central Park views.',
+   neighborhood:'Central Park South — the most prestigious address in New York City.'},
+  {id:'re8', name:'Private Island Paradise', city:'Maldives', country:'Maldives', price:28000000, rent:120000,
+   img:'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800&q=80',
+   gallery:['https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800&q=80','https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80'],
+   area:4200, rooms:20, bedrooms:12, bathrooms:14, floor:'2 levels + overwater',
+   balcony:'Private beach + overwater villas', garden:true, pool:true, parking:0,
+   type:'Island retreat',
+   desc:'A private island with 12 overwater villas, main residence, and full staff quarters. Absolute privacy.',
+   neighborhood:'Baa Atoll UNESCO Biosphere Reserve — world-class diving and marine life.'}
+];
+
+/* ============================================================
+   Core Helpers
+   ============================================================ */
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+function esc(s){ return String(s??'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function uid(prefix){ return prefix + '-' + Math.random().toString(36).slice(2,8).toUpperCase(); }
+function go(page, sub){
+  state.page = page; state.sub = sub ?? null; state.flow = null;
+  save(); render(); window.scrollTo({top:0,behavior:'smooth'});
+}
+function openModal(html){
+  document.getElementById('modalInner').innerHTML = html + '<button class="modal-close" onclick="closeModal()">✕</button>';
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('show'); }
+function closeAndGo(page, sub){ closeModal(); go(page, sub); }
+
+function today(){ return new Date().toISOString().slice(0,10); }
+function addDays(d,n){ const dt=new Date(d); dt.setDate(dt.getDate()+n); return dt.toISOString().slice(0,10); }
+function daysBetween(a,b){ const d=(new Date(b)-new Date(a))/86400000; return Math.max(1, Math.round(d)); }
+function rand(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function num(n){ return n.toLocaleString('en-US'); }
+
+function isWishlisted(type, id){
+  return state.wishlist.some(w=>w.type===type && w.id===id);
+}
+function toggleWish(type, id, name, img, price){
+  const idx = state.wishlist.findIndex(w=>w.type===type && w.id===id);
+  if(idx>=0){ state.wishlist.splice(idx,1); toast('Removed from wishlist'); }
+  else { state.wishlist.push({type, id, name, img, price, status:'Dreaming', added:new Date().toISOString()}); toast('♥ Added to wishlist'); }
+  save(); render();
+}
+
+/* ============================================================
+   Navigation
+   ============================================================ */
+const NAV = [
+  ['home','Home'], ['flights','Flights'], ['trains','Trains'], ['hotels','Hotels'],
+  ['restaurants','Restaurants'], ['shopping','Shopping'], ['cars','Cars'],
+  ['realestate','Real Estate'], ['wishlist','Wishlist'], ['dreams','My Dreams'], ['account','Profile']
+];
+function renderHeader(){
+  document.getElementById('walletChip').textContent = fmt(state.wallet.balance);
+  const nl = document.getElementById('navLinks');
+  nl.innerHTML = NAV.map(([p,l])=>{
+    const active = state.page===p ? 'active' : '';
+    return `<button class="${active}" onclick="go('${p}')">${l}</button>`;
+  }).join('');
+}
+
+/* ============================================================
+   RENDER ROUTER
+   ============================================================ */
+function render(){
+  renderHeader();
+  const main = document.getElementById('main');
+  let html = '';
+  switch(state.page){
+    case 'home': html = renderHome(); break;
+    case 'flights': html = state.flow ? renderFlow() : renderFlights(); break;
+    case 'trains': html = renderTrains(); break;
+    case 'hotels': html = state.sub ? renderHotelDetail(state.sub) : renderHotels(); break;
+    case 'restaurants': html = state.sub ? renderRestaurant(state.sub) : renderRestaurants(); break;
+    case 'shopping': html = state.sub ? renderProduct(state.sub) : renderShopping(); break;
+    case 'cart': html = renderCart(); break;
+    case 'cars': html = state.sub ? renderCarDetail(state.sub) : renderCars(); break;
+    case 'realestate': html = state.sub ? renderProperty(state.sub) : renderRealEstate(); break;
+    case 'wishlist': html = renderWishlist(); break;
+    case 'dreams': html = renderDreams(); break;
+    case 'wallet': html = renderWallet(); break;
+    case 'account': html = renderAccount(); break;
+    case 'confirmation': html = renderConfirmation(); break;
+    default: html = renderHome();
+  }
+  main.innerHTML = html;
+}
+
+/* ============================================================
+   HOME
+   ============================================================ */
+function renderHome(){
+  const recent = state.bookings.slice(0,5);
+  const cats = [
+    {t:'Flights', s:'200+ airlines', img:'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&q=80', page:'flights'},
+    {t:'Hotels', s:'Worldwide stays', img:'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80', page:'hotels'},
+    {t:'Restaurants', s:'Fine dining', img:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80', page:'restaurants'},
+    {t:'Shopping', s:'Luxury brands', img:'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600&q=80', page:'shopping'},
+    {t:'Cars', s:'Premium motors', img:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80', page:'cars'},
+    {t:'Real Estate', s:'Dream homes', img:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80', page:'realestate'},
+    {t:'Trains', s:'Scenic rail', img:'https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=600&q=80', page:'trains'},
+    {t:'My Dreams', s:'Came true', img:'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&q=80', page:'dreams'}
+  ];
+  const topHotels = [...HOTELS].sort((a,b)=>b.rating-a.rating).slice(0,4);
+  const topCars = CARS.slice(0,3);
+  const topProps = PROPERTIES.slice(0,3);
+
+  return `
+    <div class="hero" style="background-image:url('${IMG.hero}')">
+      <img src="${IMG.hero}" alt="">
+      <div class="hero-content">
+        <h1>Welcome back, <em>${esc(state.user.name)}</em></h1>
+        <p>Your dream life starts here. Book, buy, and live the life you imagined.</p>
+        <div class="hero-search">
+          <input id="homeSearch" placeholder="Search countries, cities, hotels..." onkeydown="if(event.key==='Enter')homeSearch()">
+          <button onclick="homeSearch()">Search ✦</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>Explore Categories</h2>
+        <a onclick="go('dreams')">My Dreams Came True →</a>
+      </div>
+      <div class="cat-grid">
+        ${cats.map(c=>`<div class="cat-card" onclick="go('${c.page}')">
+          <img src="${c.img}" alt="" loading="lazy">
+          <div class="label">${c.t}<small>${c.s}</small></div>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    ${recent.length ? `
+    <div class="section">
+      <div class="section-head"><h2>Recent Activity</h2><a onclick="go('account')">View all →</a></div>
+      <div class="card-grid">
+        ${recent.map(b=>`<div class="card" onclick="go('account')">
+          <div class="card-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <span class="tag">${b.type}</span>
+              <span style="font-size:11px;color:var(--dim)">${new Date(b.date).toLocaleDateString()}</span>
+            </div>
+            <div class="card-title">${esc(b.title)}</div>
+            <div class="card-meta">${esc(b.subtitle||'')}</div>
+            <div class="card-price"><b>${fmt(b.amount)}</b><small>Paid</small></div>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>` : ''}
+
+    <div class="section">
+      <div class="section-head"><h2>Top Rated Hotels</h2><a onclick="go('hotels')">See all →</a></div>
+      <div class="card-grid">
+        ${topHotels.map(h=>hotelCard(h)).join('')}
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2>Dream Cars</h2><a onclick="go('cars')">See all →</a></div>
+      <div class="card-grid">
+        ${topCars.map(c=>carCard(c)).join('')}
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2>Properties of the Season</h2><a onclick="go('realestate')">See all →</a></div>
+      <div class="card-grid">
+        ${topProps.map(p=>propertyCard(p)).join('')}
+      </div>
+    </div>
+  `;
+}
+function homeSearch(){
+  const q = (document.getElementById('homeSearch').value||'').toLowerCase().trim();
+  if(!q) return;
+  const cityMap = {paris:'paris',london:'london',dubai:'dubai',tokyo:'tokyo',bali:'bali',rome:'rome','new york':'ny',istanbul:'istanbul'};
+  const cityKey = cityMap[q];
+  if(cityKey){
+    state.filters = {city: q};
+    go('hotels');
+  } else {
+    state.filters = {q};
+    go('hotels');
+  }
+}
+
+/* ============================================================
+   FLIGHTS — full flow
+   ============================================================ */
+const CITIES = ['Paris','London','Dubai','New York','Tokyo','Istanbul','Bali','Maldives','Almaty','Zurich','Rome','Barcelona','Santorini','Milan','Singapore','Moscow','Astana','Antalya','Los Angeles','Doha','Bangkok','Vienna'];
+
+function renderFlights(){
+  const f = state.filters;
+  const from = f.from || 'Paris', to = f.to || 'Dubai';
+  const date = f.date || addDays(today(),7);
+  const ret = f.ret || addDays(date,7);
+  const pax = f.pax || 1;
+  const cls = f.cls || 'Economy';
+
+  return `
+    <h1 class="page-title">Flights</h1>
+    <p class="page-sub">Search and book virtual flight tickets worldwide.</p>
+    <div class="search-panel">
+      <div class="row c2">
+        <div class="field"><label>From</label>
+          <select id="fFrom">${CITIES.map(c=>`<option ${c===from?'selected':''}>${c}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label>To</label>
+          <select id="fTo">${CITIES.map(c=>`<option ${c===to?'selected':''}>${c}</option>`).join('')}</select>
+        </div>
+      </div>
+      <div class="row c4">
+        <div class="field"><label>Departure</label><input type="date" id="fDate" value="${date}"></div>
+        <div class="field"><label>Return</label><input type="date" id="fRet" value="${ret}"></div>
+        <div class="field"><label>Passengers</label>
+          <select id="fPax">${[1,2,3,4,5].map(n=>`<option ${n===pax?'selected':''}>${n}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label>Class</label>
+          <select id="fCls">
+            <option ${cls==='Economy'?'selected':''}>Economy</option>
+            <option ${cls==='Business'?'selected':''}>Business</option>
+            <option ${cls==='First Class'?'selected':''}>First Class</option>
+          </select>
+        </div>
+      </div>
+      <div><button class="btn btn-gold btn-block" onclick="searchFlights()">Search Flights ✈</button></div>
+    </div>
+    ${f.results ? renderFlightResults(f.results, f) : ''}
+  `;
+}
+
+function genFlights(from, to, date, pax, cls){
+  if(from===to) return [];
+  const base = 380 + Math.random()*900;
+  const mult = cls==='Business'?3.5:cls==='First Class'?6.5:1;
+  const flights = [];
+  for(let i=0;i<8;i++){
+    const a = AIRLINES[i % AIRLINES.length];
+    const depH = 5 + Math.floor(Math.random()*17);
+    const depM = Math.floor(Math.random()*60);
+    const durH = 2 + Math.floor(Math.random()*13);
+    const durM = Math.floor(Math.random()*60);
+    const arrDate = new Date(date); arrDate.setHours(depH+durH, (depM+durM)%60);
+    const stops = Math.random()>0.72 ? 1 : 0;
+    const price = Math.round((base + Math.random()*600) * mult * pax);
+    flights.push({
+      id:'fl'+i, airline:a.name, code:a.code, color:a.color,
+      from, to, date, pax, cls,
+      dep: String(depH).padStart(2,'0')+':'+String(depM).padStart(2,'0'),
+      arr: String((depH+durH)%24).padStart(2,'0')+':'+String((depM+durM)%60).padStart(2,'0'),
+      dur: durH+'h '+String(durM).padStart(2,'0')+'m',
+      stops, price
+    });
+  }
+  return flights.sort((a,b)=>a.price-b.price);
+}
+
+function searchFlights(){
+  const from = document.getElementById('fFrom').value;
+  const to = document.getElementById('fTo').value;
+  const date = document.getElementById('fDate').value;
+  const ret = document.getElementById('fRet').value;
+  const pax = +document.getElementById('fPax').value;
+  const cls = document.getElementById('fCls').value;
+  if(from===to){ toast('⚠️ From and To cannot be the same'); return; }
+  state.filters = {from, to, date, ret, pax, cls, results: genFlights(from, to, date, pax, cls)};
+  save(); render();
+}
+
+function renderFlightResults(flights, f){
+  return `
+    <div class="section-head">
+      <h2>${flights.length} flights — ${f.from} → ${f.to} · ${f.date} · ${f.pax} passenger${f.pax>1?'s':''} · ${f.cls}</h2>
+    </div>
+    ${flights.map(fl=>`
+      <div class="flight-card" onclick="selectFlight('${fl.id}')">
+        <div class="flight-main">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="airline-badge" style="background:${fl.color}">${fl.code}</div>
+            <div>
+              <div style="font-size:14px">${fl.airline}</div>
+              <div class="card-meta">${fl.stops?'1 stop':'Direct'} · ${fl.cls}</div>
+            </div>
+          </div>
+          <div class="flight-times">
+            <div><div class="t">${fl.dep}</div><div class="c">${fl.from}</div></div>
+            <div class="flight-line"><span>${fl.dur}</span></div>
+            <div><div class="t">${fl.arr}</div><div class="c">${fl.to}</div></div>
+          </div>
+          <div class="flight-price">
+            <b>${fmt(fl.price)}</b>
+            <small style="color:var(--dim);font-size:11px">per person</small>
+          </div>
+        </div>
+      </div>
+    `).join('')}
+  `;
+}
+
+function selectFlight(id){
+  const fl = state.filters.results.find(x=>x.id===id);
+  if(!fl) return;
+  state.flow = {
+    type:'flight', step:'passenger', flight: fl,
+    passenger:{first:'',last:'',email:'',phone:''},
+    seats: [], baggage: 'carry-on', total: fl.price
+  };
+  render();
+}
+
+/* ============================================================
+   FLOW RENDERER (flight + hotel + train + car + property)
+   ============================================================ */
+function renderFlow(){
+  const fl = state.flow;
+  if(!fl) return '';
+  if(fl.type==='flight') return renderFlightFlow(fl);
+  if(fl.type==='hotel') return renderHotelFlow(fl);
+  if(fl.type==='train') return renderTrainFlow(fl);
+  if(fl.type==='car') return renderCarFlow(fl);
+  if(fl.type==='property') return renderPropertyFlow(fl);
+  if(fl.type==='restaurant') return renderRestaurantFlow(fl);
+  return '';
+}
+
+/* ---- FLIGHT FLOW ---- */
+function renderFlightFlow(fl){
+  const f = fl.flight;
+  const steps = ['passenger','seats','payment'];
+  const stepIdx = steps.indexOf(fl.step);
+  const total = fl.total;
+
+  const stepper = `<div class="steps">
+    <div class="step ${stepIdx>=0?'done active':''}">1. Passenger</div>
+    <div class="step ${stepIdx>=1?'done':stepIdx===1?'active':''}">2. Seats</div>
+    <div class="step ${stepIdx>=2?'done':stepIdx===2?'active':''}">3. Payment</div>
+  </div>`;
+
+  if(fl.step==='passenger'){
+    return `<h1 class="page-title">Booking Flight</h1>${stepper}
+      <div class="detail-grid">
+        <div>
+          <div class="detail-block">
+            <h3>Flight Summary</h3>
+            <div style="display:flex;gap:16px;align-items:center;margin-top:12px">
+              <div class="airline-badge" style="background:${f.color}">${f.code}</div>
+              <div style="flex:1">
+                <div><b>${f.airline}</b> · ${f.cls} · ${f.stops?'1 stop':'Direct'}</div>
+                <div class="card-meta">${f.date} · ${f.dur}</div>
+              </div>
+              <div style="text-align:right"><b style="color:var(--gold2);font-family:Georgia,serif;font-size:20px">${fmt(f.price)}</b></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:14px;color:var(--dim);font-size:13px">
+              <span>${f.dep} — ${f.from}</span><span>${f.arr} — ${f.to}</span>
+            </div>
+          </div>
+          <div class="detail-block">
+            <h3>Passenger Details</h3>
+            <div class="form-row">
+              <div class="field"><label>First Name</label><input id="pFirst" value="${esc(fl.passenger.first)}" placeholder="John"></div>
+              <div class="field"><label>Last Name</label><input id="pLast" value="${esc(fl.passenger.last)}" placeholder="Doe"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>Email</label><input id="pEmail" value="${esc(fl.passenger.email)}" placeholder="john@example.com"></div>
+              <div class="field"><label>Phone</label><input id="pPhone" value="${esc(fl.passenger.phone)}" placeholder="+1 555 000 0000"></div>
+            </div>
+          </div>
+        </div>
+        <div class="booking-box">
+          <div class="price">${fmt(total)}</div>
+          <div class="per">Total for ${f.pax} passenger${f.pax>1?'s':''}</div>
+          <div style="font-size:13px;color:var(--dim);margin-bottom:16px">
+            <div>${f.from} → ${f.to}</div>
+            <div>${f.date}</div>
+            <div>${f.cls}</div>
+          </div>
+          <button class="btn btn-gold btn-block" onclick="saveFlightPassenger()">Continue → Seats</button>
+          <button class="btn btn-ghost btn-block" style="margin-top:10px" onclick="go('flights')">← Back to search</button>
+        </div>
+      </div>`;
+  }
+
+  if(fl.step==='seats'){
+    const rowCount = 24;
+    const taken = new Set(['1A','1F','2C','3D','4A','5B','6E','7A','8C','9D','10B','11F','12A','13C','14D','15B','16E','17A','18C','19D','20B','21F','22A','23C','24D']);
+    const selected = new Set(fl.seats);
+    let seatsHtml = '';
+    for(let r=1;r<=rowCount;r++){
+      for(const col of ['A','B','C','','D','E','F']){
+        if(col===''){ seatsHtml += `<div class="seat aisle"></div>`; continue; }
+        const id = r+col;
+        const isTaken = taken.has(id);
+        const isSel = selected.has(id);
+        seatsHtml += `<div class="seat ${isTaken?'taken':''} ${isSel?'on':''}" ${isTaken?'':`onclick="toggleSeat('${id}')"`}>${id}</div>`;
+      }
+    }
+    const seatFee = fl.seats.length * 45;
+    const total = fl.total;
+
+    return `<h1 class="page-title">Choose Your Seats</h1>${stepper}
+      <div class="detail-grid">
+        <div>
+          <div class="detail-block">
+            <h3>Seat Map · ${f.airline} ${f.code}</h3>
+            <p style="color:var(--dim);font-size:13px;margin-bottom:8px">Legend: <span class="tag">Available</span> <span class="tag green">Selected</span> <span class="tag red">Taken</span> · Premium seats +${fmt(45)}</p>
+            <div class="seat-map">${seatsHtml}</div>
+          </div>
+        </div>
+        <div class="booking-box">
+          <div class="price">${fmt(total + seatFee)}</div>
+          <div class="per">Selected: ${fl.seats.length? fl.seats.join(', ') : 'none'}</div>
+          <div style="font-size:13px;color:var(--dim);margin-bottom:14px">
+            <div>Seat fee: ${fmt(seatFee)}</div>
+            <div>Subtotal: ${fmt(total)}</div>
+          </div>
+          <button class="btn btn-gold btn-block" onclick="flightToPayment()" ${!fl.seats.length?'disabled':''}>Continue → Payment</button>
+          <button class="btn btn-ghost btn-block" style="margin-top:10px" onclick="state.flow.step='passenger';render()">← Back</button>
+        </div>
+      </div>`;
+  }
+
+  if(fl.step==='payment'){
+    const total = fl.total;
+    return `<h1 class="page-title">Payment</h1>${stepper}
+      <div class="detail-grid">
+        <div>
+          <div class="detail-block">
+            <h3>Order Summary</h3>
+            <div class="doc-row" style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--border)"><span>Flight ${f.from} → ${f.to}</span><b>${fmt(f.price)}</b></div>
+            <div class="doc-row" style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--border)"><span>Seats (${fl.seats.join(', ')})</span><b>${fmt(fl.seats.length*45)}</b></div>
+            <div class="doc-row" style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--border)"><span>Taxes & fees</span><b>Included</b></div>
+            <div class="doc-total" style="display:flex;justify-content:space-between;padding-top:14px;border-top:2px solid var(--gold);margin-top:14px;font-family:Georgia,serif;font-size:22px;color:var(--gold2)"><span>Total</span><b>${fmt(total)}</b></div>
+          </div>
+          <div class="detail-block">
+            <h3>Payment Method</h3>
+            <p style="color:var(--dim);font-size:13.5px;margin-bottom:14px">This is a <b style="color:var(--gold2)">SIMULATION</b>. No real payment will occur. Funds will be deducted from your virtual wallet.</p>
+            <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--ivory2);padding:12px;background:var(--card);border-radius:12px">
+              <span>Virtual Wallet Balance</span><b style="color:var(--gold2)">${fmt(state.wallet.balance)}</b>
+            </div>
+          </div>
+        </div>
+        <div class="booking-box">
+          <div class="price">${fmt(total)}</div>
+          <div class="per">Total</div>
+          <button class="btn btn-gold btn-block" onclick="payFlight()">Pay ${fmt(total)}</button>
+          <button class="btn btn-ghost btn-block" style="margin-top:10px" onclick="state.flow.step='seats';render()">← Back</button>
+        </div>
+      </div>`;
+  }
+  return '';
+}
+
+function saveFlightPassenger(){
+  const first = document.getElementById('pFirst').value.trim();
+  const last = document.getElementById('pLast').value.trim();
+  const email = document.getElementById('pEmail').value.trim();
+  const phone = document.getElementById('pPhone').value.trim();
+  if(!first || !last || !email){ toast('⚠️ Please fill name and email'); return; }
+  state.flow.passenger = {first, last, email, phone};
+  state.flow.step = 'seats';
+  state.flow.total = state.flow.flight.price;
+  save(); render();
+}
+function toggleSeat(id){
+  const seats = state.flow.seats;
+  const idx = seats.indexOf(id);
+  if(idx>=0) seats.splice(idx,1);
+  else if(seats.length < state.flow.flight.pax) seats.push(id);
+  else { toast('⚠️ Max seats reached'); return; }
+  save(); render();
+}
+function flightToPayment(){
+  state.flow.total = state.flow.flight.price + state.flow.seats.length * 45;
+  state.flow.step = 'payment';
+  save(); render();
+}
+function payFlight(){
+  const fl = state.flow;
+  const f = fl.flight;
+  if(!pay(fl.total, `Flight ${f.from}→${f.to}`, {type:'flight'})) return;
+  const booking = {
+    id: uid('BK'),
+    type: 'Flight',
+    date: new Date().toISOString(),
+    title: `${f.from} → ${f.to}`,
+    subtitle: `${f.airline} · ${f.date} · ${f.cls}`,
+    amount: fl.total,
+    details: {
+      airline: f.airline, code: f.code, from: f.from, to: f.to,
+      date: f.date, dep: f.dep, arr: f.arr, dur: f.dur,
+      cls: f.cls, seats: fl.seats, passenger: fl.passenger, pax: f.pax
+    }
+  };
+  state.bookings.unshift(booking);
+  state.flow = null;
+  state.page = 'confirmation';
+  state.sub = booking.id;
+  save(); render();
+}
+
+/* ============================================================
+   TRAINS
+   ============================================================ */
+function renderTrains(){
+  const f = state.filters.trains || {};
+  const from = f.from || 'Paris', to = f.to || 'Rome';
+  const date = f.date || addDays(today(),5);
+  return `
+    <h1 class="page-title">Rail Travel</h1>
+    <p class="page-sub">Book scenic train journeys across Europe and beyond.</p>
+    <div class="search-panel">
+      <div class="row c3">
+        <div class="field"><label>From</label>
+          <select id="tFrom">${CITIES.map(c=>`<option ${c===from?'selected':''}>${c}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label>To</label>
+          <select id="tTo">${CITIES.map(c=>`<option ${c===to?'selected':''}>${c}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label>Date</label><input type="date" id="tDate" value="${date}"></div>
+      </div>
+      <div><button class="btn btn-gold btn-block" onclick="searchTrains()">Search Trains 🚆</button></div>
+    </div>
+    ${f.results ? renderTrainResults(f.results) : ''}
+  `;
+}
+function genTrains(from, to, date){
+  if(from===to) return [];
+  const classes = ['Platzkart','Kupe','SV','Business'];
+  const trains = [];
+  for(let i=0;i<6;i++){
+    const dep = String(6+Math.floor(Math.random()*15)).padStart(2,'0')+':'+String(Math.floor(Math.random()*60)).padStart(2,'0');
+    const durH = 4 + Math.floor(Math.random()*14);
+    const arr = String((parseInt(dep)+durH)%24).padStart(2,'0')+':'+String(Math.floor(Math.random()*60)).padStart(2,'0');
+    const num = 100 + Math.floor(Math.random()*800);
+    const cls = classes[i % classes.length];
+    const price = Math.round((80 + Math.random()*300) * (cls==='Business'?3:cls==='SV'?2:cls==='Kupe'?1.4:1));
+    trains.push({
+      id:'tr'+i, num, from, to, date, dep, arr, dur: durH+'h', cls, price,
+      station: (from==='Paris'?'Gare de Lyon': from==='Rome'?'Roma Termini': from+' Central')
+    });
+  }
+  return trains.sort((a,b)=>a.price-b.price);
+}
+function searchTrains(){
+  const from = document.getElementById('tFrom').value;
+  const to = document.getElementById('tTo').value;
+  const date = document.getElementById('tDate').value;
+  if(from===to){ toast('⚠️ Same city'); return; }
+  state.filters.trains = {from, to, date, results: genTrains(from, to, date)};
+  save(); render();
+}
+function renderTrainResults(trains){
+  return `<div class="section-head"><h2>${trains.length} trains available</h2></div>
+    ${trains.map(t=>`<div class="flight-card" onclick="selectTrain('${t.id}')">
+      <div class="flight-main">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="airline-badge" style="background:var(--burgundy2)">🚆</div>
+          <div><div>Train ${t.num}</div><div class="card-meta">${t.station} · ${t.cls}</div></div>
+        </div>
+        <div class="flight-times">
+          <div><div class="t">${t.dep}</div><div class="c">${t.from}</div></div>
+          <div class="flight-line"><span>${t.dur}</span></div>
+          <div><div class="t">${t.arr}</div><div class="c">${t.to}</div></div>
+        </div>
+        <div class="flight-price"><b>${fmt(t.price)}</b><small style="color:var(--dim)">per person</small></div>
+      </div>
+    </div>`).join('')}`;
+}
+function selectTrain(id){
+  const t = state.filters.trains.results.find(x=>x.id===id);
+  state.flow = {type:'train', step:'passenger', train:t, passenger:{first:'',last:'',email:''}, seat:'', total:t.price};
+  render();
+}
+function renderTrainFlow(fl){
+  const t = fl.train;
+  if(fl.step==='passenger'){
+    return `<h1 class="page-title">Book Train Ticket</h1>
+      <div class="detail-grid">
+        <div>
+          <div class="detail-block">
+            <h3>Train ${t.num} · ${t.from} → ${t.to}</h3>
+            <div class="card-meta" style="margin-top:8px">${t.date} · ${t.dep}–${t.arr} · ${t.cls}</div>
+          </div>
+          <div class="detail-block">
+            <h3>Passenger</h3>
+            <div class="form-row">
+              <div class="field"><label>First Name</label><input id="pFirst" value="${esc(fl.passenger.first)}"></div>
+              <div class="field"><label>Last Name</label><input id="pLast" value="${esc(fl.passenger.last)}"></div>
+            </div>
+            <div class="field"><label>Email</label><input id="pEmail" value="${esc(fl.passenger.email)}"></div>
+          </div>
+        </div>
+        <div class="booking-box">
+          <div class="price">${fmt(fl.total)}</div>
+          <div class="per">Total</div>
+          <button class="btn btn-gold btn-block" onclick="saveTrainPassenger()">Continue → Seat</button>
+          <button class="btn btn-ghost btn-block" style="margin-top:10px" onclick="go('trains')">← Back</button>
+        </div>
+      </div>`;
+  }
+  if(fl.step==='seat'){
+    let seats = '';
+    for(let r=1;r<=9;r++) for(const c of ['A','B','','C','D']){
+      if(c===''){ seats += `<div class="seat aisle"></div>`; continue; }
+      const id = r+c;
+      seats += `<div class="seat ${fl.seat===id?'on':''}" onclick="state.flow.seat='${id}';render()">${id}</div>`;
+    }
+    return `<h1 class="page-title">Choose Seat</h1>
+      <div class="detail-grid">
+        <div><div class="detail-block"><div class="seat-map">${seats}</div></div></div>
+        <div class="booking-box">
+          <div class="price">${fmt(fl.total)}</div>
+          <div class="per">Seat ${fl.seat||'—'} · ${t.cls}</div>
+          <button class="btn btn-gold btn-block" onclick="payTrain()" ${!fl.seat?'disabled':''}>Pay ${fmt(fl.total)}</button>
+          <button class="btn btn-ghost btn-block" style="margin-top:10px" onclick="state.flow.step='passenger';render()">← Back</button>
+        </div>
+      </div>`;
+  }
+}
+function saveTrainPassenger(){
+  const first = document.getElementById('pFirst').value.trim();
+  const last = document.getElementById('pLast').value.trim();
+  const email = document.getElementById('pEmail').value.trim();
+  if(!first||!last||!email){ toast('⚠️ Fill all fields'); return; }
+  state.flow.passenger = {first,last,email};
+  state.flow.step = 'seat';
+  save(); render();
+}
+function payTrain(){
+  const fl = state.flow, t = fl.train;
+  if(!pay(fl.total, `Train ${t.from}→${t.to}`, {type:'train'})) return;
+  const booking = {
+    id: uid('TR'), type:'Train', date:new Date().toISOString(),
+    title:`Train ${t.num}: ${t.from} → ${t.to}`,
+    subtitle:`${t.date} · ${t.cls} · Seat ${fl.seat}`,
+    amount: fl.total,
+    details:{...t, passenger: fl.passenger, seat: fl.seat}
+  };
+  state.bookings.unshift(booking);
+  state.flow = null; state.page = 'confirmation'; state.sub = booking.id;
+  save(); render();
+}
+
+/* ============================================================
+   HOTELS
+   ============================================================ */
+function hotelCard(h){
+  return `<div class="card" onclick="go('hotels','${h.id}')">
+    <div class="card-img">
+      <img src="${h.img}" loading="lazy" alt="">
+      <div class="card-badge">${h.stars}★ · ${h.cat}</div>
+      <div class="card-fav ${isWishlisted('hotel',h.id)?'on':''}" onclick="event.stopPropagation();toggleWish('hotel','${h.id}','${esc(h.name)}','${h.img}',${h.price})">${isWishlisted('hotel',h.id)?'♥':'♡'}</div>
+    </div>
+    <div class="card-body">
+      <div class="card-title">${esc(h.name)}</div>
+      <div class="card-meta">${h.city}, ${h.country}</div>
+      <div class="card-meta"><span class="card-rating">★ ${h.rating}</span> · ${h.reviews} reviews</div>
+      <div class="card-price"><b>${fmt(h.price)}</b><small>/ night</small></div>
+    </div>
+  </div>`;
+}
+function renderHotels(){
+  const f = state.filters;
+  let list = HOTELS.slice();
+  if(f.q){
+    const q = f.q.toLowerCase();
+    list = list.filter(h => (h.name+h.city+h.country+h.cat).toLowerCase().includes(q));
+  }
+  if(f.cat && f.cat!=='All') list = list.filter(h=>h.cat===f.cat);
+  if(f.stars) list = list.filter(h=>h.stars===+f.stars);
+  if(f.budget) list = list.filter(h=>h.price<=+f.budget);
+  const cats = ['All','Luxury','Beach Resorts','Boutique','Villas','Mountain Hotels','Castle Hotels','Apartments','Nature Retreats'];
+
+  const city = f.city || '';
+  const checkin = f.checkin || addDays(today(),3);
+  const checkout = f.checkout || addDays(today(),6);
+  const guests = f.guests || 2;
+
+  return `
+    <h1 class="page-title">Hotels</h1>
+    <p class="page-sub">Book world-class stays from our curated collection.</p>
+    <div class="search-panel">
+      <div class="row c4">
+        <div class="field"><label>Destination</label><input id="hCity" placeholder="City or hotel" value="${esc(city)}"></div>
+        <div class="field"><label>Check-in</label><input type="date" id="hIn" value="${checkin}"></div>
+        <div class="field"><label>Check-out</label><input type="date" id="hOut" value="${checkout}"></div>
+        <div class="field"><label>Guests</label><select id="hGuests">${[1,2,3,4,5,6].map(n=>`<option ${n===guests?'selected':''}>${n}</option>`).join('')}</select></div>
+      </div>
+      <div><button class="btn btn-gold btn-block" onclick="searchHotels()">Search Hotels</button></div>
+    </div>
+    <div class="filters">
+      ${cats.map(c=>`<button class="filter-chip ${((f.cat||'All')===c)?'on':''}" onclick="setHotelCat('${c}')">${c}</button>`).join('')}
+    </div>
+    <div class="section-head"><h2>${list.length} hotels available</h2></div>
+    <div class="card-grid">${list.map(h=>hotelCard(h)).join('')}</div>
+  `;
+}
+function setHotelCat(c){ state.filters.cat = c; save(); render(); }
+function searchHotels(){
+  state.filters.q = document.getElementById('hCity').value.trim();
+  state.filters.checkin = document.getElementById('hIn').value;
+  state.filters.checkout = document.getElementById('hOut').value;
+  state.filters.guests = +document.getElementById('hGuests').value;
+  save(); render();
+}
+function renderHotelDetail(id){
+  const h = HOTELS.find(x=>x.id===id);
+  if(!h) return '<p>Hotel not found</p>';
+  const f = state.filters;
+  const checkin = f.checkin || addDays(today(),3);
+  const checkout = f.checkout || addDays(today(),6);
+  const nights = daysBetween(checkin, checkout);
+  const guests = f.guests || 2;
+  const total = h.price * nights;
+
+  const roomTypes = [
+    {name:'Classic Room', price: h.price * 0.85, beds:'1 King', size:'35 m²', features:['Wi-Fi','City View','Air Conditioning']},
+    {name:'Deluxe Room', price: h.price, beds:'1 King', size:'45 m²', features:['Wi-Fi','Balcony','Air Conditioning','Mini Bar']},
+    {name:'Suite', price: h.price * 1.8, beds:'1 King + Living', size:'80 m²', features:['Wi-Fi','Panoramic View','Butler','Lounge','Air Conditioning']},
+    {name:'Presidential Suite', price: h.price * 3.5, beds:'2 King', size:'180 m²', features:['Wi-Fi','Private Terrace','Butler','Dining Room','Jacuzzi']}
+  ];
+
+  return `
+    <div class="detail-hero">
+      <img src="${h.img}" alt="">
+      <div class="badge">${h.stars}★ ${h.cat}</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+      <button class="btn btn-ghost" onclick="go('hotels')">← Back</button>
+      <button class="btn btn-ghost" onclick="toggleWish('hotel','${h.id}','${esc(h.name)}','${h.img}',${h.price})">${isWishlisted('hotel',h.id)?'♥ Wishlisted':'♡ Add to Wishlist'}</button>
+    </div>
+    <div class="detail-grid">
+      <div>
+        <h1 class="page-title" style="margin-bottom:6px">${esc(h.name)}</h1>
+        <div class="meta">
+          <span>★ ${h.rating} (${h.reviews} reviews)</span>
+          <span>📍 ${esc(h.addr)}</span>
+        </div>
+        <div class="detail-block">
+          <h3>About</h3>
+          <p style="color:var(--ivory2);line-height:1.7">${esc(h.desc)}</p>
+        </div>
+        <div class="detail-block">
+          <h3>Gallery</h3>
+          <div class="gallery">
+            ${[h.img,...h.gallery].map(src=>`<img src="${src}" loading="lazy" onclick="openModal('<img src=\\'${src}\\' style=\\'width:100%;border-radius:12px\\'>')">`).join('')}
+          </div>
+        </div>
+        <div class="detail-block">
+          <h3>Availability · ${checkin} → ${checkout} · ${nights} night${nights>1?'s':''} · ${guests} guest${guests>1?'s':''}</h3>
+          ${roomTypes.map((r,i)=>`
+            <div class="room-card">
+              <img src="${h.gallery[i%h.gallery.length]}" alt="">
+              <div class="room-info">
+                <h4>${r.name}</h4>
+                <div class="specs">${r.beds} · ${r.size} · ${r.features.join(' · ')}</div>
+                <div class="room-price">
+                  <div><b style="font-family:Georgia,serif;font-size:20px;color:var(--gold2)">${fmt(r.price)}</b> <small style="color:var(--dim)">/ night</small></div>
+                  <button class="btn btn-gold" onclick="bookRoom('${h.id}','${esc(r.name)}',${r.price})">Book this room</button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="detail-block">
+          <h3>Amenities</h3>
+          <div class="amenity-grid">${h.amenities.map(a=>`<div class="amenity">${a}</div>`).join('')}</div>
+        </div>
+      </div>
+      <div class="booking-box">
+        <div class="price">${fmt(h.price)}</div>
+        <div class="per">per night · from</div>
+        <div class="field"><label>Check-in</label><input type="date" id="bIn" value="${checkin}"></div>
+        <div class="field"><label>Check-out</label><input type="date" id="bOut" value="${checkout}"></div>
+        <div class="field"><label>Guests</label><select id="bGuests">${[1,2,3,4,5,6].map(n=>`<option ${n===guests?'selected':''}>${n}</option>`).join('')}</select></div>
+        <div class="total"><span>Total</span><span>${fmt(total)}</span></div>
+        <button class="btn btn-gold btn-block" style="margin-top:12px" onclick="bookRoom('${h.id}','Deluxe Room',${h.price})">Book Now</button>
+        <p style="color:var(--dim);font-size:11.5px;margin-top:10px;text-align:center">You won't be charged — this is a simulation</p>
+      </div>
+    </div>
+  `;
+}
+function bookRoom(hotelId, roomName, price){
+  const h = HOTELS.find(x=>x.id===hotelId);
+  const checkin = document.getElementById('bIn')?.value || state.filters.checkin || addDays(today(),3);
+  const checkout = document.getElementById('bOut')?.value || state.filters.checkout || addDays(today(),6);
+  const guests = +(document.getElementById('bGuests')?.value || state.filters.guests || 2);
+  const nights = daysBetween(checkin, checkout);
+  const total = price * nights;
+  state.flow = {
+    type:'hotel', step:'confirm',
+    hotel:h, room:roomName, checkin, checkout, nights, guests, price, total
+  };
+  save(); render();
+}
+function renderHotelFlow(fl){
+  const h = fl.hotel;
+  return `
+    <h1 class="page-title">Confirm Booking</h1>
+    <div class="detail-grid">
+      <div>
+        <div class="detail-block">
+          <h3>${esc(h.name)}</h3>
+          <div class="card-meta" style="margin-top:6px">${esc(h.addr)}</div>
+          <div style="margin-top:16px;display:grid;gap:8px;font-size:14px">
+            <div><span style="color:var(--dim)">Room:</span> ${esc(fl.room)}</div>
+            <div><span style="color:var(--dim)">Check-in:</span> ${fl.checkin}</div>
+            <div><span style="color:var(--dim)">Check-out:</span> ${fl.checkout}</div>
+            <div><span style="color:var(--dim)">Nights:</span> ${fl.nights}</div>
+            <div><span style="color:var(--dim)">Guests:</span> ${fl.guests}</div>
+          </div>
+        </div>
+        <div class="detail-block">
+          <h3>Guest Details</h3>
+          <div class="form-row">
+            <div class="field"><label>First Name</label><input id="gFirst"></div>
+            <div class="field"><label>Last Name</label><input id="gLast"></div>
+          </div>
+          <div class="field"><label>Email</label><input id="gEmail"></div>
+        </div>
+      </div>
+      <div class="booking-box">
+        <div class="price">${fmt(fl.total)}</div>
+        <div class="per">Total · ${fl.nights} night${fl.nights>1?'s':''}</div>
+        <button class="btn btn-gold btn-block" onclick="payHotel()">Pay ${fmt(fl.total)}</button>
+        <button class="btn btn-ghost btn-block" style="margin-top:10px" onclick="state.flow=null;render()">← Back</button>
+      </div>
+    </div>
+  `;
+}
+function payHotel(){
+  const fl = state.flow;
+  const first = document.getElementById('gFirst').value.trim();
+  const last = document.getElementById('gLast').value.trim();
+  const email = document.getElementById('gEmail').value.trim();
+  if(!first||!last||!email){ toast('⚠️ Fill guest details'); return; }
+  if(!pay(fl.total, `Hotel ${fl.hotel.name}`, {type:'hotel'})) return;
+  const booking = {
+    id: uid('HT'), type:'Hotel', date:new Date().toISOString(),
+    title: fl.hotel.name,
+    subtitle: `${fl.room} · ${fl.checkin} → ${fl.checkout} · ${fl.nights} nights`,
+    amount: fl.total,
+    details: {
+      hotel: fl.hotel, room: fl.room, checkin: fl.checkin, checkout: fl.checkout,
+      nights: fl.nights, guests: fl.guests, guest: {first,last,email}
+    }
+  };
+  state.bookings.unshift(booking);
+  state.flow = null; state.page = 'confirmation'; state.sub = booking.id;
+  save(); render();
+}
+
+/* ============================================================
+   RESTAURANTS
+   ============================================================ */
+function renderRestaurants(){
+  const f = state.filters.rest || {};
+  let list = RESTAURANTS.slice();
+  if(f.cuisine) list = list.filter(r=>r.cuisine.includes(f.cuisine));
+  if(f.city) list = list.filter(r=>r.city.toLowerCase().includes(f.city.toLowerCase()));
+  const cuisines = ['All','French','Japanese','Italian','Peruvian','Seafood','Café'];
+  return `
+    <h1 class="page-title">Restaurants & Cafés</h1>
+    <p class="page-sub">Reserve tables or order virtual dining experiences worldwide.</p>
+    <div class="search-panel">
+      <div class="row c2">
+        <div class="field"><label>City</label><input id="rCity" value="${esc(f.city||'')}" placeholder="Paris, Dubai, Tokyo..."></div>
+        <div class="field"><label>Cuisine</label><select id="rCuisine">
+          ${cuisines.map(c=>`<option ${f.cuisine===c?'selected':''}>${c}</option>`).join('')}
+        </select></div>
+      </div>
+      <div><button class="btn btn-gold btn-block" onclick="searchRestaurants()">Search Restaurants</button></div>
+    </div>
+    <div class="section-head"><h2>${list.length} venues</h2></div>
+    <div class="card-grid">
+      ${list.map(r=>`
+        <div class="card" onclick="go('restaurants','${r.id}')">
+          <div class="card-img">
+            <img src="${r.img}" loading="lazy" alt="">
+            <div class="card-badge">★ ${r.rating}</div>
+            <div class="card-fav ${isWishlisted('restaurant',r.id)?'on':''}" onclick="event.stopPropagation();toggleWish('restaurant','${r.id}','${esc(r.name)}','${r.img}',${r.menu[0].price})">${isWishlisted('restaurant',r.id)?'♥':'♡'}</div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${esc(r.name)}</div>
+            <div class="card-meta">${r.city}, ${r.country} · ${r.cuisine}</div>
+            <div class="card-meta">${r.avg} · ${r.hours}</div>
+            <div class="card-price"><b>from ${fmt(r.menu[0].price)}</b><small>per person</small></div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+function searchRestaurants(){
+  state.filters.rest = {
+    city: document.getElementById('rCity').value.trim(),
+    cuisine: document.getElementById('rCuisine').value
+  };
+  save(); render();
+}
+function renderRestaurant(id){
+  const r = RESTAURANTS.find(x=>x.id===id);
+  if(!r) return '';
+  return `
+    <div class="detail-hero"><img src="${r.img}" alt=""><div class="badge">★ ${r.rating} · ${r.cuisine}</div></div>
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+      <button class="btn btn-ghost" onclick="go('restaurants')">← Back</button>
+      <button class="btn btn-ghost" onclick="toggleWish('restaurant','${r.id}','${esc(r.name)}','${r.img}',${r.menu[0].price})">${isWishlisted('restaurant',r.id)?'♥ Wishlisted':'♡ Wishlist'}</button>
+    </div>
+    <h1 class="page-title">${esc(r.name)}</h1>
+    <div class="meta" style="color:var(--dim);margin-bottom:20px">
+      <span>📍 ${esc(r.addr)}</span> · <span>🕐 ${r.hours}</span> · <span>${r.reviews} reviews</span>
+    </div>
+    <div class="detail-grid">
+      <div>
+        <div class="detail-block">
+          <h3>About</h3>
+          <p style="color:var(--ivory2);line-height:1.7">${esc(r.desc)}</p>
+        </div>
+        <div class="detail-block">
+          <h3>Menu</h3>
+          ${['Appetizer','Starter','Breakfast','Lunch','Pasta','Main','Chef\'s Menu','Dessert','Drinks'].map(cat=>{
+            const items = r.menu.filter(m=>m.cat===cat);
+            if(!items.length) return '';
+            return `<div style="margin-bottom:14px">
+              <div style="color:var(--gold2);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px">${cat}</div>
+              ${items.map((m,i)=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--border)">
+                <div><div>${esc(m.name)}</div></div>
+                <div style="display:flex;gap:10px;align-items:center">
+                  <b style="color:var(--gold2)">${fmt(m.price)}</b>
+                  <button class="btn btn-ghost" style="padding:6px 12px;font-size:12px" onclick="addDishToCart('${r.id}','${esc(m.name)}',${m.price})">+ Add</button>
+                </div>
+              </div>`).join('')}
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="booking-box">
+        <h3 style="margin-bottom:12px">Reserve a Table</h3>
+        <div class="field"><label>Date</label><input type="date" id="resDate" value="${addDays(today(),2)}"></div>
+        <div class="field"><label>Time</label><input type="time" id="resTime" value="19:30"></div>
+        <div class="field"><label>Guests</label><select id="resGuests">${[1,2,3,4,5,6,7,8].map(n=>`<option ${n===2?'selected':''}>${n}</option>`).join('')}</select></div>
+        <div class="field"><label>Seating</label><select id="resZone">
+          <option>Indoor</option><option>Terrace</option><option>Window</option><option>Bar</option><option>Private Room</option>
+        </select></div>
+        <button class="btn btn-gold btn-block" onclick="reserveTable('${r.id}')">Reserve Table</button>
+        <p style="color:var(--dim);font-size:11.5px;margin-top:10px;text-align:center">Reservation fee: ${fmt(25)} · simulation</p>
+      </div>
+    </div>
+  `;
+}
+function addDishToCart(rid, name, price){
+  const r = RESTAURANTS.find(x=>x.id===rid);
+  const existing = state.cart.find(c=>c.kind==='dish' && c.rid===rid && c.name===name);
+  if(existing) existing.qty++;
+  else state.cart.push({kind:'dish', rid, name, price, qty:1, restaurant:r.name, img:r.img});
+  save();
+  toast(`✓ ${name} added to cart`);
+  renderHeader();
+}
+function reserveTable(rid){
+  const r = RESTAURANTS.find(x=>x.id===rid);
+  const date = document.getElementById('resDate').value;
+  const time = document.getElementById('resTime').value;
+  const guests = +document.getElementById('resGuests').value;
+  const zone = document.getElementById('resZone').value;
+  const fee = 25;
+  if(!pay(fee, `Table reservation at ${r.name}`, {type:'restaurant'})) return;
+  const booking = {
+    id: uid('RS'), type:'Restaurant', date: new Date().toISOString(),
+    title: `${r.name} — Table Reservation`,
+    subtitle: `${date} at ${time} · ${guests} guest${guests>1?'s':''} · ${zone}`,
+    amount: fee,
+    details: {restaurant:r.name, addr:r.addr, date, time, guests, zone, fee}
+  };
+  state.bookings.unshift(booking);
+  state.page='confirmation'; state.sub=booking.id;
+  save(); render();
+}
+
+/* ============================================================
+   SHOPPING
+   ============================================================ */
+function renderShopping(){
+  const f = state.filters.shop || {};
+  const cats = ['All','Women','Men','Shoes','Bags','Jewelry','Beauty','Perfume','Accessories','Toys','Home','Furniture','Electronics','Gifts'];
+  let list = PRODUCTS.slice();
+  if(f.cat && f.cat!=='All') list = list.filter(p=>p.cat===f.cat);
+  if(f.q) list = list.filter(p=>(p.name+p.brand+p.cat).toLowerCase().includes(f.q.toLowerCase()));
+
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:6px">
+      <h1 class="page-title">Shopping</h1>
+      <button class="btn btn-gold" onclick="go('cart')">🛍 Cart · ${state.cart.length}</button>
+    </div>
+    <p class="page-sub">The world's finest brands in one virtual boutique.</p>
+    <div class="search-panel">
+      <div class="field"><label>Search products</label><input id="shopQ" placeholder="dress, watch, perfume..." value="${esc(f.q||'')}" onkeydown="if(event.key==='Enter')searchShop()"></div>
+      <div><button class="btn btn-gold btn-block" onclick="searchShop()">Search</button></div>
+    </div>
+    <div class="filters">
+      ${cats.map(c=>`<button class="filter-chip ${((f.cat||'All')===c)?'on':''}" onclick="setShopCat('${c}')">${c}</button>`).join('')}
+    </div>
+    <div class="section-head"><h2>${list.length} products</h2></div>
+    <div class="card-grid">
+      ${list.map(p=>`
+        <div class="card" onclick="go('shopping','${p.id}')">
+          <div class="card-img">
+            <img src="${p.img}" loading="lazy" alt="">
+            <div class="card-badge">${p.cat}</div>
+            <div class="card-fav ${isWishlisted('product',p.id)?'on':''}" onclick="event.stopPropagation();toggleWish('product','${p.id}','${esc(p.name)}','${p.img}',${p.price})">${isWishlisted('product',p.id)?'♥':'♡'}</div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">${esc(p.brand)}</div>
+            <div class="card-title">${esc(p.name)}</div>
+            <div class="card-price"><b>${fmt(p.price)}</b><small>${p.stock>3?'In stock':'Only '+p.stock+' left'}</small></div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+function setShopCat(c){ state.filters.shop = {...(state.filters.shop||{}), cat:c}; save(); render(); }
+function searchShop(){ state.filters.shop = {...(state.filters.shop||{}), q: document.getElementById('shopQ').value.trim()}; save(); render(); }
+
+function renderProduct(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return '';
+  const sel = state._shopSel && state._shopSel.id===id ? state._shopSel : {id, size:p.sizes[0], color:p.colors[0], qty:1};
+  state._shopSel = sel;
+  return `
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+      <button class="btn btn-ghost" onclick="go('shopping')">← Back to shop</button>
+      <button class="btn btn-ghost" onclick="toggleWish('product','${p.id}','${esc(p.name)}','${p.img}',${p.price})">${isWishlisted('product',p.id)?'♥ Wishlisted':'♡ Wishlist'}</button>
+    </div>
+    <div class="detail-grid">
+      <div>
+        <div class="detail-hero"><img src="${p.img}" alt=""></div>
+        <div class="detail-block">
+          <div class="card-meta">${esc(p.brand)} · ${p.cat}</div>
+          <h1 style="font-size:28px;margin:8px 0">${esc(p.name)}</h1>
+          <div style="font-family:Georgia,serif;font-size:32px;color:var(--gold2);margin:14px 0">${fmt(p.price)}</div>
+          <p style="color:var(--ivory2);line-height:1.7">${esc(p.desc)}</p>
+        </div>
+      </div>
+      <div class="booking-box">
+        <div class="field"><label>Size</label>
+          <select id="prodSize">${p.sizes.map(s=>`<option ${s===sel.size?'selected':''}>${s}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label>Color</label>
+          <select id="prodColor">${p.colors.map(c=>`<option ${c===sel.color?'selected':''}>${c}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label>Quantity</label>
+          <input type="number" id="prodQty" min="1" max="${p.stock}" value="${sel.qty}">
+        </div>
+        <button class="btn btn-gold btn-block" onclick="addProductToCart('${p.id}')">Add to Cart</button>
+        <p style="color:var(--dim);font-size:11.5px;margin-top:10px;text-align:center">Free virtual shipping</p>
+      </div>
+    </div>
+  `;
+}
+function addProductToCart(pid){
+  const p = PRODUCTS.find(x=>x.id===pid);
+  const size = document.getElementById('prodSize').value;
+  const color = document.getElementById('prodColor').value;
+  const qty = Math.max(1, Math.min(p.stock, +document.getElementById('prodQty').value || 1));
+  const key = `${pid}|${size}|${color}`;
+  const existing = state.cart.find(c=>c.kind==='product' && c.key===key);
+  if(existing) existing.qty += qty;
+  else state.cart.push({kind:'product', pid, name:p.name, price:p.price, size, color, qty, img:p.img, key});
+  save();
+  toast(`✓ Added ${qty}× ${p.name}`);
+  render();
+}
+function renderCart(){
+  if(!state.cart.length){
+    return `<h1 class="page-title">Shopping Cart</h1>
+      <div class="empty"><div class="ic">🛍</div><h3>Your cart is empty</h3><p>Discover something beautiful.</p>
+      <div style="margin-top:16px"><button class="btn btn-gold" onclick="go('shopping')">Start shopping</button></div></div>`;
+  }
+  const subtotal = state.cart.reduce((s,i)=>s+i.price*i.qty, 0);
+  const shipping = 0;
+  const total = subtotal + shipping;
+  return `
+    <h1 class="page-title">Shopping Cart</h1>
+    <p class="page-sub">${state.cart.length} item${state.cart.length>1?'s':''} in your cart</p>
+    <div class="cart-layout">
+      <div>
+        ${state.cart.map((it,i)=>`
+          <div class="cart-item">
+            <img src="${it.img}" alt="">
+            <div>
+              <h4>${esc(it.name)}</h4>
+              <div class="sub">${it.kind==='product'?`Size ${it.size} · ${it.color}`:it.restaurant}</div>
+              <div class="qty">
+                <button onclick="cartQty(${i},-1)">−</button>
+                <span>${it.qty}</span>
+                <button onclick="cartQty(${i},1)">+</button>
+                <button onclick="cartRemove(${i})" style="margin-left:6px;color:#ff9b8f">🗑</button>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <b style="color:var(--gold2);font-family:Georgia,serif;font-size:20px">${fmt(it.price*it.qty)}</b>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="summary-box">
+        <div class="line"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
+        <div class="line"><span>Virtual shipping</span><span>Free</span></div>
+        <div class="line total"><span>Total</span><span>${fmt(total)}</span></div>
+        <button class="btn btn-gold btn-block" style="margin-top:14px" onclick="checkoutCart()">Checkout</button>
+        <button class="btn btn-ghost btn-block" style="margin-top:8px" onclick="go('shopping')">Continue shopping</button>
+      </div>
+    </div>
+  `;
+}
+function cartQty(i, delta){
+  const it = state.cart[i]; if(!it) return;
+  it.qty = Math.max(1, it.qty + delta);
+  save(); render();
+}
+function cartRemove(i){ state.cart.splice(i,1); save(); render(); }
+function checkoutCart(){
+  const addr = prompt('Enter delivery address (virtual):', '123 Dream Avenue, Monte Carlo, Monaco');
+  if(!addr) return;
+  const total = state.cart.reduce((s,i)=>s+i.price*i.qty, 0);
+  if(!pay(total, `Order — ${state.cart.length} items`, {type:'order'})) return;
+  const order = {
+    id: uid('OD'), type:'Order', date:new Date().toISOString(),
+    title:`Order · ${state.cart.length} item${state.cart.length>1?'s':''}`,
+    subtitle:`Deliver to: ${addr}`,
+    amount: total,
+    details: {items: JSON.parse(JSON.stringify(state.cart)), address: addr}
+  };
+  state.bookings.unshift(order);
+  state.cart = [];
+  state.page = 'confirmation'; state.sub = order.id;
+  save(); render();
+}
+
+/* ============================================================
+   CARS
+   ============================================================ */
+function carCard(c){
+  return `<div class="card" onclick="go('cars','${c.id}')">
+    <div class="card-img">
+      <img src="${c.img}" loading="lazy" alt="">
+      <div class="card-badge">${c.year}</div>
+      <div class="card-fav ${isWishlisted('car',c.id)?'on':''}" onclick="event.stopPropagation();toggleWish('car','${c.id}','${esc(c.brand+' '+c.model)}','${c.img}',${c.price})">${isWishlisted('car',c.id)?'♥':'♡'}</div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta">${esc(c.brand)}</div>
+      <div class="card-title">${esc(c.model)}</div>
+      <div class="card-meta">${c.power} · ${c.speed} · ${c.accel} 0-100</div>
+      <div class="card-price"><b>${fmt(c.price)}</b><small>${c.color}</small></div>
+    </div>
+  </div>`;
+}
+function renderCars(){
+  return `
+    <h1 class="page-title">Car Showroom</h1>
+    <p class="page-sub">Own the car of your dreams.</p>
+    ${state.garage.length?`<div class="section-head"><h2>My Garage (${state.garage.length})</h2><a onclick="go('account')">View in profile →</a></div>`:''}
+    <div class="card-grid">${CARS.map(c=>carCard(c)).join('')}</div>
+  `;
+}
+function renderCarDetail(id){
+  const c = CARS.find(x=>x.id===id);
+  if(!c) return '';
+  return `
+    <div style="display:flex;gap:8px;margin-bottom:14px">
+      <button class="btn btn-ghost" onclick="go('cars')">← Back to showroom</button>
+      <button class="btn btn-ghost" onclick="toggleWish('car','${c.id}','${esc(c.brand+' '+c.model)}','${c.img}',${c.price})">${isWishlisted('car',c.id)?'♥ Wishlisted':'♡ Wishlist'}</button>
+    </div>
+    <div class="detail-hero"><img src="${c.img}" alt=""><div class="badge">${c.year} · ${c.color}</div></div>
+    <h1 class="page-title">${esc(c.brand)} ${esc(c.model)}</h1>
+    <div class="meta" style="color:var(--dim);margin-bottom:20px">${c.engine} · ${c.power} · ${c.speed} · 0-100 km/h in ${c.accel}</div>
+    <div class="detail-grid">
+      <div>
+        <div class="detail-block">
+          <h3>Description</h3>
+          <p style="color:var(--ivory2);line-height:1.7">${esc(c.desc)}</p>
+        </div>
+        <div class="detail-block">
+          <h3>Specifications</h3>
+          <div class="amenity-grid">
+            <div class="amenity">Engine: ${c.engine}</div>
+            <div class="amenity">Power: ${c.power}</div>
+            <div class="amenity">Top speed: ${c.speed}</div>
+            <div class="amenity">0-100: ${c.accel}</div>
+            <div class="amenity">Year: ${c.year}</div>
+            <div class="amenity">Color: ${c.color}</div>
+          </div>
+        </div>
+        <div class="detail-block">
+          <h3>Options & Packages</h3>
+          ${c.options.map((o,i)=>`
+            <label style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--border);cursor:pointer">
+              <input type="checkbox" class="carOpt" value="${esc(o)}" onchange="updateCarTotal()" style="width:auto">
+              <span>${esc(o)}</span>
+              <span style="margin-left:auto;color:var(--gold2)">+${fmt(4500)}</span>
+            </label>
+          `).join('')}
+        </div>
+      </div>
+      <div class="booking-box">
+        <div class="price" id="carTotal">${fmt(c.price)}</div>
+        <div class="per">Total vehicle price</div>
+        <button class="btn btn-gold btn-block" onclick="buyCar('${c.id}')">Buy This Car</button>
+        <button class="btn btn-ghost btn-block" style="margin-top:10px" onclick="go('cars')">← Back</button>
+      </div>
+    </div>
+  `;
+}
+function updateCarTotal(){
+  if(!state.sub) return;
+  const c = CARS.find(x=>x.id===state.sub);
+  const opts = document.querySelectorAll('.carOpt:checked').length;
+  document.getElementById('carTotal').textContent = fmt(c.price + opts * 4500);
+}
+function buyCar(id){
+  const c = CARS.find(x=>x.id===id);
+  const opts = Array.from(document.querySelectorAll('.carOpt:checked')).map(o=>o.value);
+  const total = c.price + opts.length * 4500;
+  if(!pay(total, `${c.brand} ${c.model}`, {type:'car'})) return;
+  const car = {...c, options: opts, purchasedAt: new Date().toISOString(), purchasePrice: total};
+  state.garage.unshift(car);
+  const booking = {
+    id: uid('CR'), type:'Car', date: new Date().toISOString(),
+    title: `${c.brand} ${c.model}`,
+    subtitle: `${c.year} · ${c.color} · ${opts.length} option${opts.length!==1?'s':''}`,
+    amount: total,
+    details: car
+  };
+  state.bookings.unshift(booking);
+  state.page = 'confirmation'; state.sub = booking.id;
+  save(); render();
+}
+
+/* ============================================================
+   REAL ESTATE
+   ============================================================ */
+function propertyCard(p){
+  return `<div class="card" onclick="go('realestate','${p.id}')">
+    <div class="card-img">
+      <img src="${p.img}" loading="lazy" alt="">
+      <div class="card-badge">${p.type}</div>
+      <div class="card-fav ${isWishlisted('property',p.id)?'on':''}" onclick="event.stopPropagation();toggleWish('property','${p.id}','${esc(p.name)}','${p.img}',${p.price})">${isWishlisted('property',p.id)?'♥':'♡'}</div>
+    </div>
+    <div class="card-body">
+      <div class="card-title">${esc(p.name)}</div>
+      <div class="card-meta">${p.city}, ${p.country}</div>
+      <div class="card-meta">${p.bedrooms} bd · ${p.bathrooms} ba · ${p.area} m²</div>
+      <div class="card-price"><b>${fmt(p.price)}</b><small>or rent ${fmt(p.rent)}/mo</small></div>
+    </div>
+  </div>`;
+}
+function renderRealEstate(){
+  return `
+    <h1 class="page-title">Real Estate</h1>
+    <p class="page-sub">Own the homes you've always dreamed of.</p>
+    ${state.properties.length?`<div class="section-head"><h2>My Properties (${state.properties.length})</h2></div>`:''}
+    <div class="card-grid">${PROPERTIES.map(p=>propertyCard(p)).join('')}</div>
+  `;
+}
+function renderProperty(id){
+  const p = PROPERTIES.find(x=>x.id===id);
+  if(!p) return '';
+  const owned = state.properties.some(x=>x.id===id);
+  return `
+    <div style="display:flex;gap:8px;margin-bottom:14px">
+      <button class="btn btn-ghost" onclick="go('realestate')">← Back</button>
+      <button class="btn btn-ghost" onclick="toggleWish('property','${p.id}','${esc(p.name)}','${p.img}',${p.price})">${isWishlisted('property',p.id)?'♥ Wishlisted':'♡ Wishlist'}</button>
+    </div>
+    <div class="detail-hero"><img src="${p.img}" alt=""><div class="badge">${p.type}</div></div>
+    <h1 class="page-title">${esc(p.name)}</h1>
+    <div class="meta" style="color:var(--dim);margin-bottom:20px">📍 ${p.city}, ${p.country} · ${p.area} m² · ${p.bedrooms} bd · ${p.bathrooms} ba</div>
+    <div class="gallery">${[p.img,...p.gallery].map(src=>`<img src="${src}" loading="lazy" onclick="openModal('<img src=\\'${src}\\' style=\\'width:100%;border-radius:12px\\'>')">`).join('')}</div>
+    <div class="detail-grid">
+      <div>
+        <div class="detail-block">
+          <h3>About This Property</h3>
+          <p style="color:var(--ivory2);line-height:1.7">${esc(p.desc)}</p>
+        </div>
+        <div class="detail-block">
+          <h3>Neighborhood</h3>
+          <p style="color:var(--ivory2);line-height:1.7">${esc(p.neighborhood)}</p>
+        </div>
+        <div class="detail-block">
+          <h3>Features</h3>
+          <div class="amenity-grid">
+            <div class="amenity">${p.rooms} rooms</div>
+            <div class="amenity">${p.bedrooms} bedrooms</div>
+            <div class="amenity">${p.bathrooms} bathrooms</div>
+            <div class="amenity">${p.area} m²</div>
+            <div class="amenity">Floor: ${p.floor}</div>
+            <div class="amenity">${p.balcony}</div>
+            ${p.pool?'<div class="amenity">Swimming pool</div>':''}
+            ${p.garden?'<div class="amenity">Private garden</div>':''}
+            ${p.parking?`<div class="amenity">Parking (${p.parking})</div>`:''}
+          </div>
+        </div>
+      </div>
+      <div class="booking-box">
+        <div class="price">${fmt(p.price)}</div>
+        <div class="per">Purchase price</div>
+        <button class="btn btn-gold btn-block" onclick="buyProperty('${p.id}')">${owned?'Purchase Again':'Buy Property'}</button>
+        <button class="btn btn-ghost btn-block" style="margin-top:10px" onclick="rentProperty('${p.id}')">Rent — ${fmt(p.rent)}/mo</button>
+        <p style="color:var(--dim);font-size:11.5px;margin-top:10px;text-align:center">Simulation only — no real transfer of ownership</p>
+      </div>
+    </div>
+  `;
+}
+function buyProperty(id){
+  const p = PROPERTIES.find(x=>x.id===id);
+  if(!pay(p.price, `Property: ${p.name}`, {type:'property'})) return;
+  state.properties.unshift({...p, purchasedAt: new Date().toISOString(), purchasePrice: p.price, mode:'purchase'});
+  const booking = {
+    id: uid('PR'), type:'Property', date:new Date().toISOString(),
+    title: p.name, subtitle:`${p.city}, ${p.country} · ${p.area} m²`,
+    amount: p.price, details: p
+  };
+  state.bookings.unshift(booking);
+  state.page = 'confirmation'; state.sub = booking.id;
+  save(); render();
+}
+function rentProperty(id){
+  const p = PROPERTIES.find(x=>x.id===id);
+  if(!pay(p.rent, `Rent: ${p.name}`, {type:'property'})) return;
+  state.properties.unshift({...p, purchasedAt: new Date().toISOString(), purchasePrice: p.rent, mode:'rent'});
+  const booking = {
+    id: uid('RN'), type:'Property Rent', date:new Date().toISOString(),
+    title:`Rented: ${p.name}`, subtitle:`${p.city} · ${fmt(p.rent)}/month`,
+    amount: p.rent, details: p
+  };
+  state.bookings.unshift(booking);
+  state.page = 'confirmation'; state.sub = booking.id;
+  save(); render();
+}
+
+/* ============================================================
+   WISHLIST
+   ============================================================ */
+function renderWishlist(){
+  if(!state.wishlist.length){
+    return `<h1 class="page-title">My Wishlist</h1>
+      <div class="empty"><div class="ic">♡</div><h3>Nothing saved yet</h3><p>Tap the heart on any item to save it here.</p></div>`;
+  }
+  return `
+    <h1 class="page-title">My Wishlist</h1>
+    <p class="page-sub">${state.wishlist.length} dream${state.wishlist.length>1?'s':''} saved</p>
+    <div class="card-grid">
+      ${state.wishlist.map(w=>`
+        <div class="card">
+          <div class="card-img"><img src="${w.img}" loading="lazy" alt=""></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag">${w.type}</span></div>
+            <div class="card-title">${esc(w.name)}</div>
+            <div class="card-price"><b>${fmt(w.price)}</b>
+              <button class="btn btn-ghost" style="padding:6px 12px;font-size:11px" onclick="toggleWish('${w.type}','${w.id}','${esc(w.name)}','${w.img}',${w.price})">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* ============================================================
+   MY DREAMS CAME TRUE
+   ============================================================ */
+function renderDreams(){
+  if(!state.bookings.length){
+    return `<h1 class="page-title">My Dreams Came True</h1>
+      <div class="empty"><div class="ic">✨</div><h3>No dreams fulfilled yet</h3><p>Book, buy, and live the life you imagined.</p>
+      <div style="margin-top:16px"><button class="btn btn-gold" onclick="go('flights')">Start dreaming</button></div></div>`;
+  }
+  return `
+    <h1 class="page-title">My Dreams Came True ✨</h1>
+    <p class="page-sub">${state.bookings.length} virtual purchase${state.bookings.length>1?'s':''} · Total spent ${fmt(state.bookings.reduce((s,b)=>s+b.amount,0))}</p>
+    <div class="card-grid">
+      ${state.bookings.map(b=>`
+        <div class="card" onclick="go('confirmation','${b.id}')">
+          <div class="card-body">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+              <span class="tag">${b.type}</span>
+              <span style="font-size:11px;color:var(--dim)">${new Date(b.date).toLocaleDateString()}</span>
+            </div>
+            <div class="card-title">${esc(b.title)}</div>
+            <div class="card-meta">${esc(b.subtitle||'')}</div>
+            <div class="card-price"><b>${fmt(b.amount)}</b><small>View receipt →</small></div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* ============================================================
+   WALLET
+   ============================================================ */
+function renderWallet(){
+  const h = state.wallet.history;
+  return `
+    <h1 class="page-title">My Wallet</h1>
+    <p class="page-sub">Your virtual wallet — simulation only, no real funds.</p>
+    <div class="card-grid" style="grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px">
+      <div class="detail-block">
+        <div style="color:var(--dim);font-size:12px;letter-spacing:1px;text-transform:uppercase">Balance</div>
+        <div style="font-family:Georgia,serif;font-size:42px;color:var(--gold2);margin:6px 0">${fmt(state.wallet.balance)}</div>
+        <div class="field" style="margin-top:14px"><label>Display Currency</label>
+          <select onchange="state.wallet.currency=this.value;save();render()">
+            ${Object.entries(CURRENCIES).map(([k,v])=>`<option value="${k}" ${k===state.wallet.currency?'selected':''}>${k} (${v.sym})</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="detail-block">
+        <div style="color:var(--dim);font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">Top up</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${[1000,5000,10000,50000].map(a=>`<button class="btn btn-ghost" onclick="topup(${a})">+${fmt(a)}</button>`).join('')}
+        </div>
+        <div class="field" style="margin-top:14px"><label>Custom amount (USD)</label>
+          <input type="number" id="customTopup" placeholder="Enter amount" min="1">
+        </div>
+        <button class="btn btn-gold" onclick="customTopup()">Add custom amount</button>
+      </div>
+    </div>
+    <div class="detail-block">
+      <h3>Transaction History</h3>
+      ${h.length===0?'<p style="color:var(--dim)">No transactions yet.</p>':
+        h.map(t=>`<div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--border)">
+          <div>
+            <div>${t.type==='topup'?'⬆':t.type==='expense'?'⬇':'•'} ${esc(t.label)}</div>
+            <div style="font-size:11.5px;color:var(--dim)">${new Date(t.date).toLocaleString()}</div>
+          </div>
+          <b style="color:${t.type==='topup'?'#2ecc71':'#ff9b8f'}">${t.type==='topup'?'+':'-'}${fmt(t.amount)}</b>
+        </div>`).join('')}
+    </div>
+  `;
+}
+function customTopup(){
+  const a = +document.getElementById('customTopup').value;
+  if(!a||a<=0){ toast('⚠️ Enter amount'); return; }
+  topup(a);
+}
+
+/* ============================================================
+   ACCOUNT / PROFILE
+   ============================================================ */
+function renderAccount(){
+  const tab = state.accountTab || 'trips';
+  const tabs = [
+    ['profile','My Profile'], ['trips','My Trips'], ['flights','Flights'], ['trains','Trains'],
+    ['hotels','Hotels'], ['restaurants','Restaurants'], ['orders','Orders'],
+    ['garage','Garage'], ['properties','Properties'], ['wallet','Wallet'], ['wishlist','Wishlist']
+  ];
+  const filtered = state.bookings.filter(b=>{
+    if(tab==='trips') return ['Flight','Train','Hotel'].includes(b.type);
+    if(tab==='flights') return b.type==='Flight';
+    if(tab==='trains') return b.type==='Train';
+    if(tab==='hotels') return b.type==='Hotel';
+    if(tab==='restaurants') return b.type==='Restaurant';
+    if(tab==='orders') return b.type==='Order';
+    return false;
+  });
+
+  let content = '';
+  if(tab==='profile'){
+    content = `<div class="detail-block">
+      <h3>Account</h3>
+      <div class="form-row">
+        <div class="field"><label>Name</label><input id="userName" value="${esc(state.user.name)}"></div>
+        <div class="field"><label>Email</label><input id="userEmail" value="${esc(state.user.email)}"></div>
+      </div>
+      <button class="btn btn-gold" onclick="saveProfile()">Save changes</button>
+      <button class="btn btn-ghost" style="margin-left:8px" onclick="if(confirm('Reset all data?')){localStorage.removeItem('dreamlife_v1');location.reload()}">Reset all data</button>
+    </div>`;
+  } else if(tab==='garage'){
+    content = state.garage.length ? `<div class="card-grid">${state.garage.map(c=>carCard(c)).join('')}</div>`
+      : `<div class="empty"><div class="ic">🏎</div><h3>Your garage is empty</h3><p>Visit the showroom to buy your first car.</p></div>`;
+  } else if(tab==='properties'){
+    content = state.properties.length ? `<div class="card-grid">${state.properties.map(p=>propertyCard(p)).join('')}</div>`
+      : `<div class="empty"><div class="ic">🏠</div><h3>No properties yet</h3><p>Buy or rent your dream home.</p></div>`;
+  } else if(tab==='wallet'){
+    content = renderWallet();
+  } else if(tab==='wishlist'){
+    content = renderWishlist();
+  } else {
+    content = filtered.length ? `<div class="card-grid">${filtered.map(b=>`
+      <div class="card" onclick="go('confirmation','${b.id}')">
+        <div class="card-body">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+            <span class="tag">${b.type}</span>
+            <span style="font-size:11px;color:var(--dim)">${new Date(b.date).toLocaleDateString()}</span>
+          </div>
+          <div class="card-title">${esc(b.title)}</div>
+          <div class="card-meta">${esc(b.subtitle||'')}</div>
+          <div class="card-price"><b>${fmt(b.amount)}</b><small>View →</small></div>
+        </div>
+      </div>
+    `).join('')}</div>` : `<div class="empty"><div class="ic">📭</div><h3>Nothing here yet</h3></div>`;
+  }
+
+  return `
+    <h1 class="page-title">My Profile</h1>
+    <p class="page-sub">${esc(state.user.email)} · Balance ${fmt(state.wallet.balance)}</p>
+    <div class="tabs">
+      ${tabs.map(([k,l])=>`<button class="tab ${tab===k?'on':''}" onclick="state.accountTab='${k}';save();render()">${l}</button>`).join('')}
+    </div>
+    ${content}
+  `;
+}
+function saveProfile(){
+  state.user.name = document.getElementById('userName').value.trim() || 'Dreamer';
+  state.user.email = document.getElementById('userEmail').value.trim() || 'dreamer@dreamlife.app';
+  save(); toast('✓ Profile saved'); render();
+}
+
+/* ============================================================
+   CONFIRMATION DOCUMENT
+   ============================================================ */
+function renderConfirmation(){
+  const b = state.bookings.find(x=>x.id===state.sub);
+  if(!b) return '<p>Not found</p>';
+  const d = b.details || {};
+  let body = '';
+  let icon = '✨';
+
+  if(b.type==='Flight'){
+    icon = '✈';
+    body = `
+      <div class="doc-code">${b.id}</div>
+      <div class="doc-sub">Electronic Flight Ticket</div>
+      <h2 style="margin-bottom:20px">${esc(d.from)} → ${esc(d.to)}</h2>
+      <div class="doc-row"><span>Airline</span><b>${esc(d.airline)} · ${esc(d.code)}</b></div>
+      <div class="doc-row"><span>Date</span><b>${esc(d.date)}</b></div>
+      <div class="doc-row"><span>Departure</span><b>${esc(d.dep)} · ${esc(d.from)}</b></div>
+      <div class="doc-row"><span>Arrival</span><b>${esc(d.arr)} · ${esc(d.to)}</b></div>
+      <div class="doc-row"><span>Duration</span><b>${esc(d.dur)}</b></div>
+      <div class="doc-row"><span>Class</span><b>${esc(d.cls)}</b></div>
+      <div class="doc-row"><span>Passenger</span><b>${esc(d.passenger?.first||'')} ${esc(d.passenger?.last||'')}</b></div>
+      <div class="doc-row"><span>Seats</span><b>${(d.seats||[]).join(', ')}</b></div>
+      <div class="doc-bar"></div>
+      <div class="doc-total"><span>Total Paid</span><b>${fmt(b.amount)}</b></div>
+      <div style="margin-top:20px;font-size:11px;color:#666;font-family:Arial">
+        ⚠ SIMULATION DOCUMENT — This is not a real ticket. No actual booking or payment has occurred.
+      </div>
+    `;
+  } else if(b.type==='Train'){
+    icon='🚆';
+    body = `
+      <div class="doc-code">${b.id}</div>
+      <div class="doc-sub">Electronic Railway Ticket</div>
+      <h2 style="margin-bottom:20px">Train ${esc(d.num)} · ${esc(d.from)} → ${esc(d.to)}</h2>
+      <div class="doc-row"><span>Date</span><b>${esc(d.date)}</b></div>
+      <div class="doc-row"><span>Departure</span><b>${esc(d.dep)} · ${esc(d.station)}</b></div>
+      <div class="doc-row"><span>Arrival</span><b>${esc(d.arr)} · ${esc(d.to)}</b></div>
+      <div class="doc-row"><span>Class</span><b>${esc(d.cls)}</b></div>
+      <div class="doc-row"><span>Seat</span><b>${esc(d.seat)}</b></div>
+      <div class="doc-row"><span>Passenger</span><b>${esc(d.passenger?.first||'')} ${esc(d.passenger?.last||'')}</b></div>
+      <div class="doc-bar"></div>
+      <div class="doc-total"><span>Total Paid</span><b>${fmt(b.amount)}</b></div>
+    `;
+  } else if(b.type==='Hotel'){
+    icon='🏨';
+    body = `
+      <div class="doc-code">${b.id}</div>
+      <div class="doc-sub">Hotel Booking Confirmation</div>
+      <h2 style="margin-bottom:20px">${esc(d.hotel?.name||'')}</h2>
+      <div class="doc-row"><span>Address</span><b>${esc(d.hotel?.addr||'')}</b></div>
+      <div class="doc-row"><span>Room</span><b>${esc(d.room||'')}</b></div>
+      <div class="doc-row"><span>Check-in</span><b>${esc(d.checkin||'')}</b></div>
+      <div class="doc-row"><span>Check-out</span><b>${esc(d.checkout||'')}</b></div>
+      <div class="doc-row"><span>Nights</span><b>${d.nights||''}</b></div>
+      <div class="doc-row"><span>Guests</span><b>${d.guests||''}</b></div>
+      <div class="doc-row"><span>Guest name</span><b>${esc(d.guest?.first||'')} ${esc(d.guest?.last||'')}</b></div>
+      <div class="doc-bar"></div>
+      <div class="doc-total"><span>Total Paid</span><b>${fmt(b.amount)}</b></div>
+    `;
+  } else if(b.type==='Restaurant'){
+    icon='🍽';
+    body = `
+      <div class="doc-code">${b.id}</div>
+      <div class="doc-sub">Restaurant Reservation</div>
+      <h2 style="margin-bottom:20px">${esc(d.restaurant||'')}</h2>
+      <div class="doc-row"><span>Address</span><b>${esc(d.addr||'')}</b></div>
+      <div class="doc-row"><span>Date</span><b>${esc(d.date||'')}</b></div>
+      <div class="doc-row"><span>Time</span><b>${esc(d.time||'')}</b></div>
+      <div class="doc-row"><span>Guests</span><b>${d.guests||''}</b></div>
+      <div class="doc-row"><span>Seating</span><b>${esc(d.zone||'')}</b></div>
+      <div class="doc-bar"></div>
+      <div class="doc-total"><span>Reservation Fee</span><b>${fmt(b.amount)}</b></div>
+    `;
+  } else if(b.type==='Order'){
+    icon='🛍';
+    body = `
+      <div class="doc-code">${b.id}</div>
+      <div class="doc-sub">Order Confirmation</div>
+      <h2 style="margin-bottom:20px">Your order is confirmed</h2>
+      <div class="doc-row"><span>Deliver to</span><b>${esc(d.address||'')}</b></div>
+      <div style="margin-top:16px"></div>
+      ${(d.items||[]).map(i=>`<div class="doc-row"><span>${esc(i.name)} ${i.kind==='product'?`<small style="color:#666">${i.size||''} ${i.color||''}</small>`:''} × ${i.qty}</span><b>${fmt(i.price*i.qty)}</b></div>`).join('')}
+      <div class="doc-bar"></div>
+      <div class="doc-total"><span>Total Paid</span><b>${fmt(b.amount)}</b></div>
+    `;
+  } else if(b.type==='Car'){
+    icon='🏎';
+    body = `
+      <div class="doc-code">${b.id}</div>
+      <div class="doc-sub">Vehicle Purchase Certificate</div>
+      <h2 style="margin-bottom:20px">${esc(d.brand||'')} ${esc(d.model||'')}</h2>
+      <div class="doc-row"><span>Year</span><b>${d.year||''}</b></div>
+      <div class="doc-row"><span>Color</span><b>${esc(d.color||'')}</b></div>
+      <div class="doc-row"><span>Engine</span><b>${esc(d.engine||'')}</b></div>
+      <div class="doc-row"><span>Power</span><b>${esc(d.power||'')}</b></div>
+      <div class="doc-row"><span>Top speed</span><b>${esc(d.speed||'')}</b></div>
+      <div class="doc-row"><span>Options</span><b>${(d.options||[]).join(', ')||'—'}</b></div>
+      <div class="doc-bar"></div>
+      <div class="doc-total"><span>Total Paid</span><b>${fmt(b.amount)}</b></div>
+    `;
+  } else if(b.type==='Property' || b.type==='Property Rent'){
+    icon = b.type==='Property' ? '🏠' : '🔑';
+    body = `
+      <div class="doc-code">${b.id}</div>
+      <div class="doc-sub">${b.type==='Property'?'Property Purchase Certificate':'Property Rental Agreement'}</div>
+      <h2 style="margin-bottom:20px">${esc(d.name||'')}</h2>
+      <div class="doc-row"><span>Location</span><b>${esc(d.city||'')}, ${esc(d.country||'')}</b></div>
+      <div class="doc-row"><span>Type</span><b>${esc(d.type||'')}</b></div>
+      <div class="doc-row"><span>Area</span><b>${d.area||''} m²</b></div>
+      <div class="doc-row"><span>Bedrooms</span><b>${d.bedrooms||''}</b></div>
+      <div class="doc-row"><span>Bathrooms</span><b>${d.bathrooms||''}</b></div>
+      <div class="doc-bar"></div>
+      <div class="doc-total"><span>${b.type==='Property'?'Purchase Price':'Monthly Rent'}</span><b>${fmt(b.amount)}</b></div>
+    `;
+  }
+
+  return `
+    <div class="success-hero">
+      <div class="ic">${icon}</div>
+      <h2>CONGRATULATIONS!</h2>
+      <p>Your dream has come true. Your ${b.type.toLowerCase()} has been successfully completed.</p>
+    </div>
+    <div class="doc">${body}</div>
+    <div style="text-align:center;margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-gold" onclick="window.print()">🖨 Print / Save PDF</button>
+      <button class="btn btn-ghost" onclick="go('dreams')">View all dreams →</button>
+      <button class="btn btn-ghost" onclick="go('home')">Back to home</button>
+    </div>
+  `;
+}
+
+/* ============================================================
+   Init
+   ============================================================ */
+render();
+</script>
+</body>
+</html>
